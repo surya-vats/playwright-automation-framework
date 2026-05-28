@@ -3,13 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="microserviceautomationtest.ComplaintFlowTest">
+      <class name="wbomstest.ComplaintConsumerSideIssueFlowTest">
         <methods>
-          <include name="testComplaintFlow"/>
-          <include name="tearDown"/>
-          <include name="setUp"/>
+          <include name="verifyComplaintCreationAndClosureFlow"/>
         </methods>
-      </class> <!-- microserviceautomationtest.ComplaintFlowTest -->
+      </class> <!-- wbomstest.ComplaintConsumerSideIssueFlowTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

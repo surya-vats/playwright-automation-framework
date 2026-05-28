@@ -1,12 +1,11 @@
 package microserviceautomation;
-
+import java.util.Arrays;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.LoadState;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.AfterClass;
 
 public class BaseTest {
-
     protected Playwright playwright;
     protected Browser browser;
     protected BrowserContext context;
@@ -15,50 +14,41 @@ public class BaseTest {
 
     @BeforeClass
     public void setUp() {
-
-        // 🔹 Launch Playwright
         playwright = Playwright.create();
 
         browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions().setHeadless(false)
+            new BrowserType.LaunchOptions()
+                .setHeadless(false)
+                .setSlowMo(1000)
+                .setArgs(Arrays.asList("--start-maximized"))
         );
 
-        // 🔥 SAME SESSION (important for API + UI)
-        context = browser.newContext();
+        context = browser.newContext(
+            new Browser.NewContextOptions()
+                .setViewportSize(null)
+        );
+
         page = context.newPage();
         request = context.request();
 
-        // 🔹 Open URL
-      page.navigate("http://172.30.0.63/");
-  //      page.navigate("https://testui.appsavy.com/");
-        
-
-        // 🔹 Wait for login page
+        page.navigate("http://172.30.0.63/");
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-
-        // 🔹 TYPE (slow typing for demo 🔥)
         page.locator("input[placeholder='UserID']")
-                .type("9992233321", new Locator.TypeOptions().setDelay(100));
-
+            .type("9992233321", new Locator.TypeOptions().setDelay(100));
         page.locator("input[placeholder='Password']")
-                .type("Ankitmehta@123", new Locator.TypeOptions().setDelay(100));
+            .type("Ankitmehta@123", new Locator.TypeOptions().setDelay(100));
 
-        // 🔹 Click Login
         page.locator("#btnlogin").click();
 
-        // 🔹 Wait for navigation
         page.waitForLoadState(LoadState.NETWORKIDLE);
 
-        // 🔹 Debug print
-        System.out.println("✅ Login done, URL: " + page.url());
+        System.out.println("Login done, URL : " + page.url());
 
-        // 🔹 Safety wait (in case UI slow)
-        page.waitForTimeout(3000);
+       
     }
 
     @AfterClass
     public void tearDown() {
-
         context.close();
         browser.close();
         playwright.close();

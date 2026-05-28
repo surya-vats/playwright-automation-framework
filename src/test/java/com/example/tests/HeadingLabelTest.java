@@ -1,6 +1,6 @@
 package com.example.tests;
 
-import org.junit.platform.commons.annotation.Testable;
+
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -44,7 +44,7 @@ public class HeadingLabelTest extends BaseTest {
    		   );
    		
    		
-   		adminRolePage.clickAdmin1();
+   	//	adminRolePage.clickAdmin1();
    		page.waitForTimeout(2000);
    	            controlTestProject.clipBar();
    		    	controlTestProject.searchbox();

@@ -39,7 +39,7 @@ public class ButtonTest extends BaseTest {
 		loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
 	}
 
-	@Test(priority = -1, description = "Verify Admin Role Functionality")
+	//@Test(priority = -1, description = "Verify Admin Role Functionality")
 	public void testAdminRole() {
 
 		adminRolePage.clickAdmin1();

@@ -21,8 +21,7 @@
 <!--                         <class name="com.example.tests.UpdateButtonTest"/>-->
 <!--                            <class name="com.example.tests.AddButtontest"/>-->
 <!--                             <class name="com.example.tests.SaveButtonTest"/>-->
-
-<!--                                    <class name="com.example.tests.ButtonTest"/>-->
+<!--                                     <class name="com.example.tests.ButtonTest"/>-->
 <!--                                     <class name="com.example.tests.DropdownListTest"/>-->
                                      
                                      
@@ -37,17 +36,28 @@
 <!--                                              <class name="com.example.tests.ActiveInactiveTest"/>-->
                                               
                                               
-                                                         
-<!--                                     <class name="tests.textboxapi"/>-->
-<!--                                    <class name="tests.MultiLineTextboxApi"/>-->
-<!--                                     <class name="tests.RadiobuttonApi"/>-->
-<!--                                     <class name="tests.HeadingLabelApi"/>-->
-<!--                                      <class name="tests.LabelApi"/>-->
-<!--                                     <class name="tests.CheckboxApi"/>-->
-<!--                                     <class name="tests.CheckboxDropdownApi"/>-->
-                                     <class name="tests.GridApi"/>
+<!--                                    <class name="tests.TextboxApi2"/> -->
+<!--                                        <class name="tests.MultilineTextboxApi3"/>-->
+   <!--                                        <class name="tests.RadiobuttonApi2"/>    -->
+<!--                                              <class name="tests.HeadingLabelApi2"/>    -->
+<!--                                                   <class name="tests.LabelApi2"/>    -->
+<!--                                                         <class name="tests.ChechkboxApi2"/>  -->
+<!--                                                               <class name="tests.ChechkboxDropdownApi2"/>-->
+<!--                                                                     <class name="tests.GridApi"/>    -->
+
                                      
-                                    
+<!--                                      <class name="microserviceautomationtest.MeterFaultTest"/>-->
+<!--                                        <class name="microserviceautomationtest.AttributeCorrectionTest"/>-->
+<!--                                            <class name="microserviceautomationtest.LoadChangeTest"/>-->
+<!--                                              <class name="microserviceautomationtest.TransferofConnectiontest"/>-->
+<!--                                                    <class name="microserviceautomationtest.SmartMeterTest"/>-->
+<!--                                                       <class name="microserviceautomationtest.CollectionTest"/>-->
+
+
+<!-- <class name="wbomstest.ComplaintFlowTest"/>-->
+<!-- <class name="wbomstest.CrewAssignmentFlowTest"/>-->
+<!-- <class name="wbomstest.CrewCompleteProcessTest"/>-->
+  <class name="wbomstest.DtOutageComplaintFlowTest"/>
         </classes>
     </test>
 </suite>

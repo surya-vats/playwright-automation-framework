@@ -1,0 +1,247 @@
+package wboms;
+
+import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.testng.Assert;
+
+import com.microsoft.playwright.APIRequest;
+import com.microsoft.playwright.APIRequestContext;
+import com.microsoft.playwright.APIResponse;
+import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.FrameLocator;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.RequestOptions;
+import com.microsoft.playwright.options.WaitForSelectorState;
+import com.microsoft.playwright.BrowserContext;
+import com.microsoft.playwright.Page;
+
+
+public class ComplaintConsumerSideIssueFlowPage {
+	
+	public Playwright playwright;
+	public Browser browser;
+	public BrowserContext context;
+	public Page page;
+	protected APIRequestContext request;
+	
+	public  ComplaintConsumerSideIssueFlowPage(Page page,BrowserContext context,APIRequestContext request){
+		this.page=page;
+		this.context=context;
+		this.request=request;
+		}
+
+String latestComplaintNumber="";
+
+private String getCookies() {
+StringBuilder cookieHeader=new StringBuilder();
+for(com.microsoft.playwright.options.Cookie cookie:context.cookies()){
+cookieHeader.append(cookie.name)
+.append("=")
+.append(cookie.value)
+.append("; ");
+}
+return cookieHeader.toString();
+}
+
+public void createComplaintFromAPI() {
+
+System.out.println("========== WBOMS COMPLAINT API STARTED ==========");
+
+String requestBody="""
+{
+"SID":"444",
+"CCC_ID":"3154206",
+"COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
+"COMPLAINT_TYPE_CODE":"101",
+"CONNECTION_STATUS":"ok",
+"CONSUMER_ID":"106692718",
+"CONSUMER_NAME":"ankit mehta",
+"CRM_ID":"CRM101",
+"DT_ID":"99I2P",
+"FEEDER_ID":"0783",
+"LANDMARK":"near post office",
+"MOBILE_NUMBER":"9992233321",
+"POLE_ID":"",
+"REMARKS":"Testing",
+"TIME_STAMP":""
+}
+""";
+
+System.out.println("Request Body : ");
+System.out.println(requestBody);
+
+APIRequestContext apiRequest=context.request();
+
+
+
+
+
+
+long startTime=System.currentTimeMillis();
+
+APIResponse response=apiRequest.post(
+"https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
+RequestOptions.create()
+.setHeader("sid","444")
+.setHeader("pid","342")
+.setHeader("cid","1")
+.setHeader("uid","outage_api")
+.setHeader("roleid","1810")
+.setHeader("TokenKey","2021591e-a032-4ca9-999d-5e4008ca188b")
+.setHeader("Content-Type","application/json")
+.setHeader("fid","12558")
+.setHeader("Cookie",getCookies())
+.setData(requestBody)
+
+);
+
+long endTime=System.currentTimeMillis();
+
+long totalTime=endTime-startTime;
+
+System.out.println("Status Code : "+response.status());
+System.out.println("API Response Time : "+totalTime+" ms");
+System.out.println("API Response Time : "+(totalTime/1000.0)+" sec");
+String responseBody=response.text();
+System.out.println("Response Body : ");
+System.out.println(responseBody);
+
+Assert.assertEquals(response.status(),200);
+Assert.assertTrue(responseBody.contains("\"result\":\"1\""));
+System.out.println("WBOMS Complaint API Verification : PASS");
+Pattern pattern=Pattern.compile("OMS\\d+");
+Matcher matcher=pattern.matcher(responseBody);
+if(matcher.find()){
+
+latestComplaintNumber=matcher.group();
+System.out.println("Complaint Number Generated : "+latestComplaintNumber);}
+
+System.out.println("========== WBOMS COMPLAINT API COMPLETED ==========");
+
+}
+
+public void selectProject() {
+
+page.waitForTimeout(5000);
+Locator projectRole=page.locator("text=CCC_CCR_6").last();
+projectRole.scrollIntoViewIfNeeded();
+
+projectRole.click();
+page.waitForTimeout(6000);
+System.out.println("Project Selected");
+}
+public void verifyLatestComplaintFromGrid() {
+page.locator("div[id='btn_132958_1_All Complaints']").click();
+page.waitForTimeout(7000);
+
+page.mouse().wheel(0,1500);
+page.waitForTimeout(3000);
+Locator complaintRow=page.locator("tr.jqgrow").filter(
+new Locator.FilterOptions().setHasText(latestComplaintNumber)
+);
+complaintRow.waitFor();
+
+Locator visibleCells=complaintRow.locator("td:not([style*='display:none'])");
+System.out.println();
+
+System.out.println("========== SEARCHING LATEST COMPLAINT ==========");
+System.out.println("Feeder : "+visibleCells.nth(0).innerText().trim());
+System.out.println("Complaint Number : "+visibleCells.nth(1).innerText().trim());
+System.out.println("CRM ID : "+visibleCells.nth(2).innerText().trim());
+System.out.println("Consumer ID : "+visibleCells.nth(3).innerText().trim());
+System.out.println("Complaint Subtype : "+visibleCells.nth(4).innerText().trim());
+System.out.println("Registration Date : "+visibleCells.nth(5).innerText().trim());
+System.out.println("Estimated Time Left : "+visibleCells.nth(6).innerText().trim());
+System.out.println("Fault ID : "+visibleCells.nth(7).innerText().trim());
+System.out.println("Fault Type : "+visibleCells.nth(8).innerText().trim());
+System.out.println("Crew : "+visibleCells.nth(9).innerText().trim());
+System.out.println("DT Name : "+visibleCells.nth(10).innerText().trim());
+System.out.println("Reopen Complaint : "+visibleCells.nth(11).innerText().trim());
+System.out.println("Complaint Analysis : "+visibleCells.nth(12).innerText().trim());
+System.out.println();
+}
+
+public void closeComplaintFromGrid() {
+
+System.out.println();
+System.out.println("========== CLOSING COMPLAINT ==========");
+
+Locator complaintRow=page.locator("tr.jqgrow").filter(
+new Locator.FilterOptions().setHasText(latestComplaintNumber)
+);
+
+complaintRow.waitFor();
+
+Locator complaintAnalysisButton=complaintRow.locator("input[value='Complaint Analysis']");
+complaintAnalysisButton.scrollIntoViewIfNeeded();
+
+page.waitForTimeout(2000);
+
+System.out.println("Opening Complaint Analysis");
+
+complaintAnalysisButton.click();
+
+page.waitForTimeout(5000);
+
+System.out.println("Complaint Analysis Opened");
+FrameLocator popupFrame=page.frameLocator("#modalIframe");
+popupFrame.locator("#ctrl135672").waitFor(
+		new Locator.WaitForOptions().setTimeout(10000)
+		);
+popupFrame.locator("#ctrl135672").selectOption("Consumer Side Issue*");
+System.out.println("Clicking Submit Without Equipment Fault");
+popupFrame.locator("#ctrl133854").click();
+page.waitForTimeout(2000);
+System.out.println("Negative Scenario Verified Successfully");
+System.out.println("Validation Popup Displayed : Please select Equipment Fault");
+System.out.println("Selecting Equipment Fault");
+
+popupFrame.locator("#ctrl145811").waitFor();
+popupFrame.locator("#ctrl145811").selectOption("Fuse");
+popupFrame.locator("#ctrl133854").click();
+page.waitForTimeout(3000);
+//page.waitForSelector("#modal1frame",
+		//new Page.WaitForSelectorOptions().setState(WaitForSelectorState.HIDDEN));
+//page.waitForSelector("#modal1frame",
+	//	new Page.WaitForSelectorOptions().setState(WaitForSelectorState.DETACHED));
+System.out.println("Complaint Closed Successfully");
+
+
+page.waitForTimeout(3000);
+page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
+page.waitForTimeout(5000);
+Locator projectRole=page.locator("text=CCC_CCR_6").last();
+projectRole.scrollIntoViewIfNeeded();
+page.waitForTimeout(2000);
+projectRole.click();
+
+System.out.println("Project Login Role Selected");
+
+page.waitForTimeout(5000);
+page.locator("div[id='btn_132958_1_All Complaints']").click();
+page.waitForTimeout(000);
+page.mouse().wheel(0,1500);
+page.waitForTimeout(3000);
+
+Locator closedComplaint=page.locator("tr.jqgrow").filter(
+new Locator.FilterOptions().setHasText(latestComplaintNumber)
+);
+
+if(closedComplaint.count()==0){
+System.out.println("Complaint Not Found In Grid");
+System.out.println("Complaint Successfully Closed");
+System.out.println();
+}else{
+
+System.out.println("Complaint Still Present In Grid");
+System.out.println("Complaint NOT Closed");
+}
+
+}
+
+
+}

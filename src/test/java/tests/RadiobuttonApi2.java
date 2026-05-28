@@ -165,9 +165,18 @@ public class RadiobuttonApi2 extends BaseTest {
         System.out.println("API Response Time : "
                 + (totalTime / 1000.0) + " sec");
 
+        String responseBody = res.text();
+
         System.out.println("Response Body : ");
-        System.out.println(res.text());
+        System.out.println(responseBody);
+
         Assert.assertEquals(res.status(), 200);
+        Assert.assertTrue(responseBody.contains("\"success\":true"));
+        Assert.assertTrue(responseBody.contains("\"controlID\":\"" + controlId + "\""));
+        Assert.assertTrue(responseBody.contains("\"state\":\"INSERTED\""));
+        Assert.assertTrue(responseBody.contains("\"controlName\":\"" + expectedCaptiontext + "\""));
+        System.out.println("API Response Verification : PASS");
+        System.out.println("Response Successfully Verified");
 
 
         System.out.println("UI Refresh after hitting API");

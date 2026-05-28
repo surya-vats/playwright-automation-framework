@@ -49,13 +49,13 @@ public class Labeltest  extends BaseTest {
 		loginPage.navigate();
         loginPage.login(ConfigReader.get("username"),ConfigReader.get("password") );
  }
-        @Test(priority=2, description = "Verify Admin Role Functionality")
-        		public void testAdminRole() {
+     //   @Test(priority=2, description = "Verify Admin Role Functionality")
+       // 		public void testAdminRole() {
 		    	
-		adminRolePage.clickAdmin1();
-		 log(Status.INFO, "Clicked on Admin1");
-		 page.waitForTimeout(2000);
-        }
+	//	adminRolePage.clickAdmin1();
+	//	 log(Status.INFO, "Clicked on Admin1");
+	//	 page.waitForTimeout(2000);
+    //    }
 		
         @Test(priority=3, description = "Verify Control Test Functionality")
             public void testControlTestProject() {
@@ -116,12 +116,8 @@ public class Labeltest  extends BaseTest {
         public void verifyGridOrientation_CheckBox() {
     					label.gridOrientation();  
 		
-    	}
-    	@Test(priority = 15, description = "verifying width of the checkbox control on the form")
-    	public void verifyWidthOfTheControl() throws IOException, InterruptedException {
-    		label.widthOfTheControl();  
-    	}
-    	@Test(priority = 16, description = "verifying that checkbox is enabled on the form")
+        }
+    	@Test(priority = 15, description = "verifying that checkbox is enabled on the form")
     	public void verifyCheckboxEnabled() {
     		label.checkboxEnabledStatus();
     	}

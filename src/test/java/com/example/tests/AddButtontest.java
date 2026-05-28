@@ -49,7 +49,7 @@ public class AddButtontest extends BaseTest {
    		   );
    		
    		
-   		adminRolePage.clickAdmin1();
+   	//	adminRolePage.clickAdmin1();
    		page.waitForTimeout(2000);
    	            controlTestProject.clipBar();
    		    	controlTestProject.contest_Searchbox();

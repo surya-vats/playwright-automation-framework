@@ -54,11 +54,12 @@ public class Textboxtest extends BaseTest {
 			   );
 			
 			
-			adminRolePage.clickAdmin1();
+		//	adminRolePage.clickAdmin1();
 			page.waitForTimeout(2000);
 		            controlTestProject.clipBar();
 			    	controlTestProject.searchbox();
 			    	controlTestProject.textbox();
+			    	System.out.println(page.url());
 			    	 page.waitForTimeout(2000);
 	 }
 			    	

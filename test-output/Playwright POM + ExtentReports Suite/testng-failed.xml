@@ -6,14 +6,11 @@
   </listeners>
   <test thread-count="5" name="AppSavy Tests(failed)">
     <classes>
-      <class name="tests.RadiobuttonApi">
+      <class name="wbomstest.DtOutageComplaintFlowTest">
         <methods>
-          <include name="verifyValueBackgroundColor"/>
-          <include name="setUp"/>
-          <include name="tearDown"/>
-          <include name="setup"/>
+          <include name="runDtOutageComplaintFlowTest"/>
         </methods>
-      </class> <!-- tests.RadiobuttonApi -->
+      </class> <!-- wbomstest.DtOutageComplaintFlowTest -->
     </classes>
   </test> <!-- AppSavy Tests(failed) -->
 </suite> <!-- Failed suite [Playwright POM + ExtentReports Suite] -->

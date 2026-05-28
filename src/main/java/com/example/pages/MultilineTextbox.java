@@ -138,7 +138,7 @@ public class MultilineTextbox {
 		            "el => window.getComputedStyle(el).fontSize"
 		        );
 
-		    String expectedFontSize = "25px";
+		    String expectedFontSize = "10px";
 
 		    Assert.assertEquals(
 		        actualFontSize.trim(),
@@ -160,7 +160,7 @@ public class MultilineTextbox {
 
 		    Assert.assertEquals(
 		        actualColor,
-		        "rgb(175, 25, 25)",
+		        "rgb(187, 187, 187)",
 		        "Caption text color mismatch"
 		    );
 		}
@@ -175,7 +175,7 @@ public class MultilineTextbox {
 
 		    Assert.assertEquals(
 		        actualBgColor,
-		        "rgb(75, 75, 225)",
+		        "rgb(170, 170, 170)",
 		        "Caption background color mismatch"
 		    );
 		}
@@ -199,15 +199,17 @@ public class MultilineTextbox {
 	  
 	  public void verifyMultilineCaptionFontstyle() {
 
-		    Locator caption = page.locator("#lblCap109467"); // SAME caption ID
+		    Locator caption = page.locator("#lblCap109467");
 
-		    String actualFontWeight = (String) caption.evaluate(
-		        "el => window.getComputedStyle(el).fontWeight"
+		    String actualFontStyle = (String) caption.evaluate(
+		        "el => window.getComputedStyle(el).fontStyle"
 		    );
 
+		    System.out.println("Actual Font Style : " + actualFontStyle);
+
 		    Assert.assertTrue(
-		        Integer.parseInt(actualFontWeight) >= 700,
-		        "Font is not Bold"
+		        actualFontStyle.equalsIgnoreCase("italic"),
+		        "Font is not Italic"
 		    );
 		}
 

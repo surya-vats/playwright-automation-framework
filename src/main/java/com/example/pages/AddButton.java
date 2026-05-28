@@ -81,17 +81,17 @@ public class AddButton {
 		Assert.assertEquals(languageDataButton.innerText().trim(), "veritical",
 				"Add Button name changed after language selection");
 	}
-
+	
 	public void verifyCaptionPropertyIsVisibleForCaptionTestControl() {
-
-		Locator captionControl = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Caption Test"));
-
+//	Locator captionControl = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Caption Test"));
+	Locator captionControl=page.locator("#ctrl109099");
 		captionControl.scrollIntoViewIfNeeded();
+		page.waitForTimeout(2000);
 		captionControl.click();
-		page.waitForLoadState(LoadState.NETWORKIDLE);
+		Assert.assertTrue(captionControl.isVisible(),"Caption property is not visible to the user");
+		}
 
-		Assert.assertTrue(captionControl.isVisible(), "Caption property is not visible to the user");
-	}
+	
 	
 	// ✅ Verify that control name 'VISIBILITY_Y' is visible on web form
 	public void verifyVisibilityYControlIsVisible() {

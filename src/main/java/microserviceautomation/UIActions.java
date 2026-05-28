@@ -6,10 +6,12 @@ public class UIActions {
 
     private RoleActionPage rolePage;
     private ComplaintPage complaintPage;
+   
 
     public UIActions(Page page) {
         rolePage = new RoleActionPage(page);
         complaintPage = new ComplaintPage(page);
+      
     }
 
     public void navigateToHelpDesk() {
