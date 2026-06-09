@@ -1,5 +1,7 @@
 package wboms;
 
+
+
 import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -20,21 +22,13 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 
 
-public class ComplaintConsumerSideIssueFlowPage {
+public class ComplaintConsumerSideIssueFlowPage extends BasePage {
 	
-	public Playwright playwright;
-	public Browser browser;
-	public BrowserContext context;
-	public Page page;
-	protected APIRequestContext request;
-	
-	public  ComplaintConsumerSideIssueFlowPage(Page page,BrowserContext context,APIRequestContext request){
-		this.page=page;
-		this.context=context;
-		this.request=request;
-		}
 
-String latestComplaintNumber="";
+	
+	
+
+String latestComplaintNumber=""; 
 
 private String getCookies() {
 StringBuilder cookieHeader=new StringBuilder();

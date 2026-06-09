@@ -1,5 +1,7 @@
 package wboms;
 
+
+
 import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -18,20 +20,11 @@ import com.microsoft.playwright.options.RequestOptions;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
-public class LtOutageComplaintAutoClosureFlowPage {
-
-public Playwright playwright;
-public Browser browser;
-public BrowserContext context;
-public Page page;
-protected APIRequestContext request;
+public class LTCrewConsumerSideIssueClosurePage extends BasePage {
+	
+	
 
 
-public LtOutageComplaintAutoClosureFlowPage (Page page,BrowserContext context,APIRequestContext request){
-this.page=page;
-this.context=context;
-this.request=request;
-}
 	
 
 
@@ -166,129 +159,155 @@ System.out.println("Complaint Analysis : "+visibleCells.nth(12).innerText().trim
 System.out.println();
 
 }
-public void createLtOutageFromComplaint() {
 
-System.out.println();
-System.out.println("========== CREATE LT OUTAGE ==========");
-
-Locator complaintRow=page.locator("tr.jqgrow").filter(
-new Locator.FilterOptions().setHasText(latestComplaintNumber)
-);
-
-complaintRow.waitFor();
-
-Locator complaintAnalysisButton=complaintRow.locator("input[value='Complaint Analysis']");
-complaintAnalysisButton.scrollIntoViewIfNeeded();
-
-page.waitForTimeout(2000);
-
-System.out.println("Opening Complaint Analysis");
-
-complaintAnalysisButton.click();
-
-page.waitForTimeout(3000);
-
-System.out.println("Complaint Analysis Opened");
-FrameLocator popupFrame=page.frameLocator("#modalIframe");
-popupFrame.locator("#ctrl135672").waitFor(
-		new Locator.WaitForOptions().setTimeout(10000)
-		);
-popupFrame.locator("#ctrl135672").selectOption("Create New Outage*");
-
-popupFrame.locator("#ctrl137954").waitFor();
-popupFrame.locator("#ctrl137954").selectOption("LT");
-
-
-popupFrame.locator("#ctrl137953").waitFor();
-popupFrame.locator("#ctrl137953").selectOption("CHATRA 11 KV");
-
-popupFrame.locator("#ctrl133854").waitFor(
-new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE)
-);
-popupFrame.locator("#ctrl133854").scrollIntoViewIfNeeded();
-
-
-
-popupFrame.locator("#ctrl133854").click();
-//page.waitForSelector("#modalIframe",
-//		new Page.WaitForSelectorOptions().setState(WaitForSelectorState.HIDDEN));
-//page.waitForSelector("#modalIframe",
-//		new Page.WaitForSelectorOptions().setState(WaitForSelectorState.DETACHED));
-System.out.println("OUTAGE CREATED FROM COMPLAINT");
-}
-
-public void verifyLatestLtFaultGridData() {
-page.waitForTimeout(3000);
-page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
-page.waitForTimeout(5000);
-Locator projectRole=page.locator("text=CCC_CCR_6").last();
-projectRole.scrollIntoViewIfNeeded();
-page.waitForTimeout(2000);
-projectRole.click();
-
-System.out.println("========== VERIFYING LATEST LT FAULT GRID DETAILS ==========");
-
-page.waitForTimeout(5000);
-page.locator("div[id='btn_132959_4_LT Fault']").click();
-page.waitForTimeout(3000);
-
-Locator latestRow=page.locator("tr.jqgrow").first();
-Locator visibleCells=latestRow.locator("td:not([style*='display:none'])");
-
-System.out.println("Area/Feeder : "+visibleCells.nth(0).innerText().trim());
-System.out.println("Fault ID : "+visibleCells.nth(1).innerText().trim());
-System.out.println("Fault Type : "+visibleCells.nth(2).innerText().trim());
-System.out.println("Faulty Equipment : "+visibleCells.nth(3).innerText().trim());
-System.out.println("Crew : "+visibleCells.nth(4).innerText().trim());
-System.out.println("Start Date : "+visibleCells.nth(5).innerText().trim());
-System.out.println("No Of Complaints : "+visibleCells.nth(6).innerText().trim());
-System.out.println("Impacted Consumer : "+visibleCells.nth(7).innerText().trim());
-System.out.println("Impacted DT : "+visibleCells.nth(8).innerText().trim());
-System.out.println("DT/Feeder Code : "+visibleCells.nth(9).innerText().trim());
-System.out.println("Backfeed : "+visibleCells.nth(10).innerText().trim());
-System.out.println("Restored Consumer : "+visibleCells.nth(11).innerText().trim());
-System.out.println("Fault Assign : "+visibleCells.nth(12).innerText().trim());
-
-System.out.println();}
-
-
-public void closeLtOutageFromFaultAnalysis() {
+public void assignCrewToComplaint() {
+	System.out.println();
 	
-	System.out.println("========== ClOSING LT outage ==========");
+	System.out.println("========== ASSIGNING CREW ==========");
 
-Locator latestLtFaultRow=page.locator("tr.jqgrow").first();
-latestLtFaultRow.waitFor();
-page.waitForTimeout(3000);
-Locator faultAnalysisButton=latestLtFaultRow.locator("input[value='Fault Analysis']");
-faultAnalysisButton.scrollIntoViewIfNeeded();
-page.waitForTimeout(2000);
-System.out.println("Clicking Fault Analysis Button");
-faultAnalysisButton.click();
-page.waitForTimeout(8000);
+	Locator latestRow=page.locator("tr.jqgrow").first();
+	Locator complaintAnalysisButton=latestRow.locator("input[value='Complaint Analysis']");
+	complaintAnalysisButton.scrollIntoViewIfNeeded();
+	page.waitForTimeout(2000);
+	System.out.println("Opening Complaint Analysis");
+	complaintAnalysisButton.click();
+	page.waitForTimeout(5000);
+	System.out.println("Complaint Analysis Opened");
 
-FrameLocator popupFrame=page.frameLocator("#modalIframe");
-popupFrame.locator("#ctrl135672").waitFor(new Locator.WaitForOptions().setTimeout(15000));
-System.out.println("Fault Analysis Popup Opened");
-popupFrame.locator("#ctrl135672").selectOption("Close*");
-popupFrame.locator("#ctrl145811").waitFor();
-popupFrame.locator("#ctrl145811").selectOption("Transformer");
-popupFrame.locator("#ctrl133854").scrollIntoViewIfNeeded();
-page.waitForTimeout(2000);
-popupFrame.locator("#ctrl133854").click();
+
+	FrameLocator popupFrame=page.frameLocator("#modalIframe");
+Locator actionDropdown=popupFrame.locator("#ctrl135672");
+actionDropdown.waitFor();
+actionDropdown.selectOption("Allocate VAN");
+
+    // ===== CREW GRID =====
+
+System.out.println("Searching Crew : Ankit LT Van");
+Locator crewGrid=popupFrame.locator("xpath=//div[contains(@class,'ibox')][.//span[contains(text(),'Crew Details')] or .//div[contains(text(),'Crew Details')]]");
 page.waitForTimeout(5000);
-System.out.println("==========LT OUTAGE CLOSED SUCCESSFULLY  ==========");
-System.out.println();
+Locator crewRows=crewGrid.locator("tbody tr");
+int rowCount=crewRows.count();
+System.out.println("Total Crew Rows : "+rowCount);
+boolean crewFound=false;
+for(int i=0;i<rowCount;i++){
+Locator row=crewRows.nth(i);
+String rowText=row.innerText().trim();
+if(rowText.toLowerCase().contains("Ankit LT Van".toLowerCase())){
+crewFound=true;
+System.out.println("Matching Crew Found : Ankit LT Van");
+Locator selectButton=row.locator("input[value='Select']");
+selectButton.scrollIntoViewIfNeeded();
+page.waitForTimeout(2000);
+selectButton.click(new Locator.ClickOptions().setForce(true));
+page.waitForTimeout(3000);
+System.out.println("Crew Selected Successfully");
+break;
+}
+}
+if(!crewFound){
+System.out.println("Crew NOT Found In Crew Grid");
+}
+page.waitForTimeout(3000);
+Locator submitButton=popupFrame.locator("#ctrl133854");
+submitButton.scrollIntoViewIfNeeded();
+
+System.out.println("Clicking Submit Button");
+
+submitButton.click();
+page.waitForTimeout(3000);
+
+
+System.out.println("Crew Assigned Successfully");
+
+    System.out.println("========== CREW ASSIGNMENT COMPLETED ==========");
+    
 }
 
+public void logoutCurrentUser() {
+System.out.println("Logging out current user");
+page.locator("#usericon").click();
+page.locator("#btnlogout").click();
+//page.locator("img, i, span, div").filter(new Locator.FilterOptions().setHasText("")).last();
+//page.locator("text=Log out").click();
+page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+page.waitForTimeout(3000);
+System.out.println("Logout done");
+}
+public void loginWithCrewAndSelctProject() {
+System.out.println("Login with Crew User");
+page.locator("input[placeholder='UserID']").fill("9992233324");
+page.locator("input[placeholder='Password']").fill("Testing@123");
+page.locator("#btnlogin").click();
+page.waitForLoadState(LoadState.NETWORKIDLE);
+page.waitForTimeout(3000);
+System.out.println("Crew Login Done");
+page.locator("#divinnerDiv0 a").click();// role selection
+page.waitForTimeout(3000);
+page.locator("#divcfoot339").click();//wfm
+page.waitForTimeout(3000);
+System.out.println("WFM Project Selected");
+}
 
-public void verifyComplaintAutoClosedAfterLtOutageClosure() {
-	System.out.println("========== Verify Complaint Successfully Auto Closed With LT Outage Closure  ==========");
+public void openTotalComplaintsAndSelectAction() {
+
+page.locator("text=Total Complaints").click();
+page.waitForTimeout(3000);
+System.out.println();
+System.out.println("Opening Latest Complaint Action");
+Locator latestRow=page.locator("tr.jqgrow").first();
+Locator actionButton=latestRow.locator("input[value='Action']");
+actionButton.scrollIntoViewIfNeeded();
+page.waitForTimeout(2000);
+actionButton.click();
+page.waitForTimeout(4000);
+System.out.println("Latest Complaint Action Opened");
+}
+
+public void complaintConsumerSideIssueFlow() {
+	
+	System.out.println("========== CREW ACTION CONSUMER SIDE ISSUE ==========");
+	
+	
+
+	page.locator("#ctrl133464").scrollIntoViewIfNeeded();
+	page.locator("#ctrl133464").selectOption("Consumer Side Issue*");
+	
+	page.locator("#ctrl146682").scrollIntoViewIfNeeded();
+	page.locator("#ctrl146682").selectOption("Fuse");
+	
+	page.locator("#ctrl139068").selectOption("Instruction for FRT");
+	page.locator("#ctrl133466").fill("Consumer Side Issue");
+	
+	page.waitForTimeout(2000);
+	page.locator("#ctrl133468").click();
+
+	System.out.println();
+}
+
+public void logoutCrewUser() {
+	System.out.println("Logging out Crew user");
+	page.locator("#usericon").click();
+	page.locator("#btnlogout").click();
+	page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+	page.waitForTimeout(3000);
+	System.out.println("Logout done");
+}
+
+public void verifyComplaintClosedAfterConsumerSideIssueClosure() {
+	
+	 page.navigate("https://wboms.appsavy.com/");
+     page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+     page.locator("input[placeholder='UserID']")
+         .type("9992233321", new Locator.TypeOptions().setDelay(100));
+     page.locator("input[placeholder='Password']")
+         .type("Ankitmehta@123", new Locator.TypeOptions().setDelay(100));
+
+     page.locator("#btnlogin").click();
+     System.out.println("Verifying Complaint Closure After Consumer Side Issue Action");
 
 page.waitForTimeout(3000);
 
-page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
 
-page.waitForTimeout(5000);
 
 Locator projectRole=page.locator("text=CCC_CCR_6").last();
 
@@ -316,18 +335,15 @@ new Locator.FilterOptions().setHasText(latestComplaintNumber)
 
 if(closedComplaint.count()==0){
 
-System.out.println("Complaint Not Found In Grid");
-
-System.out.println("  YES Complaint Successfully Auto Closed With LT Outage Closure");
+	System.out.println("Complaint Not Found In Active Grid");
+	System.out.println("YES Complaint Successfully Closed With Consumer Side Issue Action");
 
 System.out.println();
 
 }else{
 
-System.out.println("Complaint Still Present In Grid");
-
-System.out.println("Complaint NOT Closed");
+	System.out.println("Complaint Still Present In Active Grid");
+	System.out.println("Complaint NOT Closed With Consumer Side Issue Action");
 
 }
-
 }}

@@ -107,7 +107,7 @@ public class Textboxtest extends BaseTest {
 			    	 
 			    	 @Test(priority = 7, description = "Verify value text color")
 			    	 public void testValueTextColor() {
-			    	     textboxPage.verifyValueTextColor();
+			    	     textboxPage.verifyValueTextColor(); 
 			    	 }
  
 			    	 @Test(priority = 8, description = "Verify value background color")

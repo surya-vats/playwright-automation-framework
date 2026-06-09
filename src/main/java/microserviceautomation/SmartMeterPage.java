@@ -366,14 +366,13 @@ public class SmartMeterPage {
 		  		    detailsButton.click();
 		  		    page.waitForTimeout(4000);
 		  		}
+	    		    
 	    		    public void fillComplaintDetails() {
 	  	      		  System.out.println("Filling Complaint Details By Role : " + projectLoginRole);
 	  	      		  page.mouse().wheel(0,3000);
 	  	      		  page.waitForTimeout(4000);
 	  	      		
 	  	      	
-	  	      		
-	  	      		  
 	  	      		ForwardTOO.scrollIntoViewIfNeeded();
 	  	      		  page.waitForTimeout(3000);
 	  	      		ForwardTOO.click();

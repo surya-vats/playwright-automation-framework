@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="wbomstest.ComplaintConsumerSideIssueFlowTest">
+      <class name="wbomstest.FaultyEquipmentValidationTest">
         <methods>
-          <include name="verifyComplaintCreationAndClosureFlow"/>
+          <include name="validateFaultyEquipmentSelectionAndAutoPopulation"/>
         </methods>
-      </class> <!-- wbomstest.ComplaintConsumerSideIssueFlowTest -->
+      </class> <!-- wbomstest.FaultyEquipmentValidationTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

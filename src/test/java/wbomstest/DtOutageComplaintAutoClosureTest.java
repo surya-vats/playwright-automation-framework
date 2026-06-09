@@ -1,10 +1,13 @@
 package wbomstest;
 
+
+
 import org.testng.annotations.Test;
 
-import wboms.DtOutageComplaintAutoClosurePage;
-import wboms.DtOutageComplaintAutoMapPage;
-import wboms.MockServicePage;
+import wboms.DtOutageComplaintAutoClosurePagee;
+import wboms.LoginPage;
+
+
 
 public class DtOutageComplaintAutoClosureTest {
 	
@@ -15,11 +18,13 @@ public class DtOutageComplaintAutoClosureTest {
 
 	System.out.println("********** DT OUTAGE AUTO COMPLAINT MAPPING AND AUTO CLOSURE FLOW TEST STARTED **********");
 
-	DtOutageComplaintAutoClosurePage dt = new DtOutageComplaintAutoClosurePage();
+	DtOutageComplaintAutoClosurePagee dt = new DtOutageComplaintAutoClosurePagee();
 	System.out.println();
-	System.out.println("========== BROWSER LAUNCH AND LOGIN ==========");
-	dt.launchBrowser();
-	dt.loginToWboms();
+	System.out.println("========== BROWSER LAUNCH AND LOGIN =========="); 
+	LoginPage login = new LoginPage();
+	login.launchBrowser();
+	login.login(); 
+
 	dt.selectProject();
 	System.out.println();
 	System.out.println("========== BEFORE COMPLAINT CREATION ==========");

@@ -1,41 +1,25 @@
 package wboms;
+
+
 import org.testng.Assert;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.LoadState;
 
-public class DtOutageComplaintAutoMapPage {
+public class DtOutageComplaintAutoMapPagee extends BasePage {
 
-public Playwright playwright;
-public Browser browser;
-public BrowserContext context;
-public Page page;
-public APIRequestContext request;
+
 
 String consumerId="106692718";
 
 public void completeDtOutageComplaintFlow() {
 
-launchBrowser();
+
 fillComplaintData();
 
 
 }
 
-public void launchBrowser() {
 
-    playwright = Playwright.create();
-browser = playwright.chromium().launch(
-        new BrowserType.LaunchOptions()
-        .setHeadless(false)
-    );
- context = browser.newContext(
-        new Browser.NewContextOptions()
-        .setViewportSize(1620,740)
-    );
-page = context.newPage();
-
-    System.out.println("========== BROWSER LAUNCHED ==========");
-}
 public void openMockServicePage() {
 
     page.navigate("http://172.30.0.125:5000/MockServices");
@@ -80,21 +64,7 @@ page.waitForTimeout(5000);
 
 
 
-public void loginToWboms() {
-page.onDialog(dialog->{
-System.out.println("Popup : " + dialog.message());
-dialog.accept();
-});
-request=context.request();
-page.navigate("https://wboms.appsavy.com/");
-page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-page.evaluate("document.body.style.zoom='75%'");
-page.locator("input[placeholder='UserID']").type("8105949703",new Locator.TypeOptions().setDelay(100));
-page.locator("input[placeholder='Password']").type("Kumar@123",new Locator.TypeOptions().setDelay(100));
-page.locator("#btnlogin").click();
-page.waitForLoadState(LoadState.NETWORKIDLE);
-System.out.println("Login done, URL : " + page.url());
-}
+
 public void openWbomsPage() {
 
 page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
@@ -192,7 +162,7 @@ Locator gridWrapper=page.locator("#innerHTML133635");
     page.waitForTimeout(3000);
 
 	page.locator("tr.jqgrow").first().waitFor();
-	System.out.println("//DT FAULT GRID DATA//");
+	System.out.println("//DT FAULT GRID DATA//"); 
 
 	Locator firstRow=page.locator("tr.jqgrow").first();
 	Locator visibleCells=firstRow.locator("td:not([style*='display:none'])");

@@ -1,67 +1,67 @@
 package wboms;
 
-
 import java.util.Arrays;
-
-
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
-
-import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.APIRequestContext;
+import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.BrowserContext;
+import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Playwright;
 
 public class LoginPage {
-	public Playwright playwright;
-	public Browser browser;
-	public BrowserContext context;
-	public Page page;
-    public APIRequestContext request;
 
-    @BeforeClass
-    public void setUp() {
-        playwright = Playwright.create();
+public Playwright playwright;
+public Browser browser;
+public BrowserContext context;
+public Page page;
+public APIRequestContext request;
 
-        browser = playwright.chromium().launch(
-            new BrowserType.LaunchOptions()
-                .setHeadless(false)
-                .setSlowMo(1000)
-                .setArgs(Arrays.asList("--start-maximized"))
-        );
+public void launchBrowser() {
+playwright=Playwright.create();
+browser=playwright.chromium().launch(
+new BrowserType.LaunchOptions()
+.setHeadless(false)
+.setSlowMo(100)
+.setArgs(Arrays.asList("--start-maximized"))
+);
+context=browser.newContext(
+new Browser.NewContextOptions()
+.setViewportSize(null)
+);
+page=context.newPage();
+page.onDialog(dialog->{ 
 
-        context = browser.newContext(
-            new Browser.NewContextOptions()
-                .setViewportSize(null)
-        );
+dialog.accept();
+});
+request=context.request();
+System.out.println("Browser Launched Successfully");
+}
 
-        page = context.newPage();
-        page.onDialog(dialog->{
-        	System.out.println("Popup : " + dialog.message());
-        	dialog.accept();
-        	});
-        request = context.request();
-       page.navigate("http://13.233.23.54/wbomsstage");
-       page.navigate("https://wboms.appsavy.com/");
-        page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-        page.locator("input[placeholder='UserID']")
-            .type("9992233321", new Locator.TypeOptions().setDelay(100));
-        page.locator("input[placeholder='Password']")
-            .type("Ankitmehta@123", new Locator.TypeOptions().setDelay(100));
+public void login() {
+	//page.navigate("http://13.233.23.54/wbomsstage");
+//	page.locator("input[placeholder='UserID']").fill("8105949703");
+//	page.locator("input[placeholder='Password']").fill("Kumar@123");
+page.navigate("https://wboms.appsavy.com/");
+page.locator("input[placeholder='UserID']").fill("9992233321");
+page.locator("input[placeholder='Password']").fill("Ankitmehta@123");
+page.locator("#btnlogin").click();
 
-        page.locator("#btnlogin").click();
+BasePage.page=page;
+BasePage.context=context;
+BasePage.request=request;
+System.out.println(" Login Successful");
+}
 
-        page.waitForLoadState(LoadState.NETWORKIDLE);
-
-        System.out.println("Login done, URL : " + page.url());
-
-       
-    }
-   
-    
-    @AfterClass
-    public void tearDown() {
-        context.close();
-        browser.close();
-        playwright.close();
-    }
+public void closeBrowser() {
+if(context!=null) {
+context.close();
+}
+if(browser!=null) {
+browser.close();
+}
+if(playwright!=null) {
+playwright.close();
+}
+System.out.println("Browser Closed Successfully");
+}
 }

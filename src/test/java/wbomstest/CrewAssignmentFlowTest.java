@@ -2,37 +2,35 @@ package wbomstest;
 
 import org.testng.annotations.Test;
 
-import wboms.MockServicePage;
-import wboms.ComplaintGridPage;
 import wboms.CrewAssignPage;
+import wboms.LoginPage;
 
 public class CrewAssignmentFlowTest {
+	
+	
+	@Test(priority = 1, description = " TC-52 Covered -Validate successful complaint creation through Mock Service, "
+			+ "complaint verification in grid, crew assignment and crew reassignment workflow.")	 
+	public void runCrewAssignmentFlow() {
+		 
+			System.out.println();
+			
+			System.out.println("**********  CREW ASSIGNMENT FLOW STARTED **********");
+		 
+		 LoginPage login = new LoginPage();
+		 login.launchBrowser();
+		 login.login();
+CrewAssignPage crewAssignPage = new CrewAssignPage();
+crewAssignPage.createComplaintFromMockService();
+crewAssignPage.selectProject();
+crewAssignPage.verifyLatestComplaintFromGrid();
 
-    @Test
-    public void runCrewAssignmentFlow() {
+crewAssignPage.assignCrewToComplaint();
+crewAssignPage.changeCrewToComplaint();
 
-   
-
-       MockServicePage mock = new MockServicePage();
-
-       mock.completeComplaintFlow();
+System.out.println("********** CREW ASSIGNMENR FLOW SUCCESSFULLY COMPLETED **********");
+System.out.println();
 
 
+	 }
 
-    
-
-        ComplaintGridPage grid = new ComplaintGridPage();
-
-        grid.setUp();
-        grid. selectProject();
-        grid.verifyLatestComplaintFromGrid();
-
-
-        CrewAssignPage crew = new CrewAssignPage(grid.page);
-        crew.assignCrewToComplaint();
-
-
-       grid.verifyLatestComplaintFromGrid();
-        grid.tearDown();
-    }
 }

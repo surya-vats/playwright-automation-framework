@@ -54,10 +54,25 @@
 <!--                                                       <class name="microserviceautomationtest.CollectionTest"/>-->
 
 
-<!-- <class name="wbomstest.ComplaintFlowTest"/>-->
-<!-- <class name="wbomstest.CrewAssignmentFlowTest"/>-->
-<!-- <class name="wbomstest.CrewCompleteProcessTest"/>-->
-  <class name="wbomstest.DtOutageComplaintFlowTest"/>
+   <class name="wbomstest.ComplaintCreationAndGridVerificationTest"/>
+  <class name="wbomstest.ComplaintCreationFromAPIAndClosureTest"/>
+     <class name="wbomstest.ComplaintConsumerSideIssueFlowTest"/>
+      <class name="wbomstest.CrewAssignmentFlowTest"/>
+        <class name="wbomstest.CrewCompleteProcessTest"/>
+          <class name="wbomstest.DtOutageComplaintAutoClosureTest"/>
+            <class name="wbomstest.LTCrewConsumerSideIssueClosureTest"/>
+               <class name="wbomstest.LtOutageComplaintAutoClosureFlowTest"/>
+<!--                   <class name="wbomstest.DtOutageComplaintAutoMapTest"/>-->
+<class name="wbomstest.DTFaultComplaintMappingTest"/>   
+ <class name="wbomstest.ComplaintTransferToHtAndDivisionTest"/>     
+  <class name="wbomstest.ComplaintExistingFaultMappingTest"/>
+  <class name="wbomstest.ComplaintToOutageCrewSyncTest"/> 
+  <class name="wbomstest.ComplaintAnalysisSyncValidationTest"/>          
+                   
+                   
+                         <class name="wbomstest.ComplaintCreationFromMockServicesTest"/>
+                           <class name="wbomstest.CreateUserTest_LDAP_Yes"/>
+    <class name="wbomstest.CreateUserTest_LDAP_No"/>
         </classes>
     </test>
 </suite>

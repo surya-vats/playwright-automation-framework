@@ -88,4 +88,5 @@ public class ExtentReportListener extends ExtentITestListenerClassAdapter {
     private ExtentTest getExtentTest(ITestResult result) {
         return extentTestMap.get(result.getName());
     }
+   
 }

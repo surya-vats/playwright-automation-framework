@@ -1,5 +1,6 @@
-
 package wboms;
+
+
 import java.util.Arrays;
 
 import org.testng.Assert;
@@ -7,49 +8,8 @@ import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
-public class DtOutageComplaintAutoClosurePage  {
+public class DtOutageComplaintAutoClosurePagee extends BasePage {
 
-
-
-public Playwright playwright;
-public Browser browser;
-public BrowserContext context;
-public Page page;
-public APIRequestContext request;
-
-
-public void launchBrowser() {
-
-    playwright = Playwright.create();
-browser = playwright.chromium().launch(
-        new BrowserType.LaunchOptions()
-        .setHeadless(false)
-        .setSlowMo(1000)
-        .setArgs(Arrays.asList("--start-maximized"))
-    );
-context = browser.newContext(
-        new Browser.NewContextOptions()
-            .setViewportSize(null)
-
-    );
-page = context.newPage();
-
-    System.out.println("-----BROWSER LAUNCHED-----");
-}
-
-public void loginToWboms() {
-page.onDialog(dialog->{
-dialog.accept();
-});
-request=context.request();
-page.navigate("https://wboms.appsavy.com/");
-
-page.locator("input[placeholder='UserID']").type("8105949703",new Locator.TypeOptions().setDelay(100));
-page.locator("input[placeholder='Password']").type("Kumar@123",new Locator.TypeOptions().setDelay(100));
-page.locator("#btnlogin").click();
-
-System.out.println("Login done, URL : " + page.url());
-}
 
 public void selectProject() {
 

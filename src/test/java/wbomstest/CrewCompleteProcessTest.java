@@ -1,30 +1,31 @@
-
 package wbomstest;
 import org.testng.annotations.Test;
-import wboms.MockServicePage;
-import wboms.ComplaintGridPage;
-import wboms.CrewAssignPage;
-import wboms.CrewCompleteProcessPage;
+
+import com.aventstack.extentreports.ExtentTest;
+
+import wboms.CrewCompleteProcessPagee;
+import wboms.LoginPage;
+
 public class CrewCompleteProcessTest {
 @Test ( priority = 1,description = "Validate end-to-end crew completion process including complaint creation, complaint assignment, crew allocation,"
 		+ " latest complaint verification, and crew completion workflow validation.")
 public void runCrewCompleteProcessTest() {
+	System.out.println();
 System.out.println("****** CREW COMPLETE PROCESS TEST STARTED ******");
 
-MockServicePage mock=new MockServicePage();
-mock.completeComplaintFlow();
+LoginPage login = new LoginPage();
+login.launchBrowser();
+login.login(); 
 
-ComplaintGridPage grid=new ComplaintGridPage();
-grid.setUp();
-grid.selectProject();
-grid.verifyLatestComplaintFromGrid();
+CrewCompleteProcessPagee crewProcess=new CrewCompleteProcessPagee();
 
-CrewAssignPage crewAssign=new CrewAssignPage(grid.page);
-crewAssign.assignCrewToComplaint();
-grid.verifyLatestComplaintFromGrid();
+crewProcess.createComplaintFromMockService();
+crewProcess.selectProject();
+crewProcess.verifyLatestComplaintFromGrid();
 
-
-CrewCompleteProcessPage crewProcess=new CrewCompleteProcessPage(grid.page);
+crewProcess.assignCrewToComplaint();
+crewProcess.verifyLatestComplaintFromGrid();
+crewProcess.changeCrewToComplaint();
 crewProcess.startCrewCompleteProcess();
 
 System.out.println("****** CREW COMPLETE PROCESS TEST COMPLETED ******");

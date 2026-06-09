@@ -1,37 +1,41 @@
-
 package wbomstest;
 
-import org.testng.annotations.Test;
+	import org.testng.annotations.Test;
 
 import wboms.ComplaintConsumerSideIssueFlowPage;
-
 import wboms.LoginPage;
 
-public class ComplaintConsumerSideIssueFlowTest {
+	public class ComplaintConsumerSideIssueFlowTest {
 
-	@Test(priority=1,description="Verify Complaint Creation And Consumer Side Issue Flow Using API With Negative And Positive Validation Scenario")
-	public void verifyComplaintCreationAndConsumerSideIssueFlow() {
-		System.out.println();
+		@Test(priority=1,description="Verify Complaint Creation And Consumer Side Issue Flow Using API With Negative And Positive Validation Scenario")
+		public void verifyComplaintCreationAndConsumerSideIssueFlow() {
+			System.out.println();
 
 
+	LoginPage login = new LoginPage();
+	login.launchBrowser();
+	login.login();
+	
 
-		System.out.println("========== WBOMS CONSUMER SIDE ISSUE FLOW STARTED ==========");
+	System.out.println("********** WBOMS CONSUMER SIDE ISSUE FLOW STARTED **********");
 
-LoginPage login=new LoginPage();
-login.setUp();
 
-ComplaintConsumerSideIssueFlowPage flow=
-new ComplaintConsumerSideIssueFlowPage(login.page,login.context,login.request);
+ComplaintConsumerSideIssueFlowPage flow=new ComplaintConsumerSideIssueFlowPage();
 
 flow.createComplaintFromAPI();
 flow.selectProject();
 flow.verifyLatestComplaintFromGrid();
 flow.closeComplaintFromGrid();
 
-System.out.println("========== WBOMS CONSUMER SIDE ISSUE FLOW COMPLETED ==========");
+
+
+System.out.println("********** WBOMS CONSUMER SIDE ISSUE FLOW COMPLETED **********");
 System.out.println();
 
 
-}
 
-}
+
+
+	}
+	}
+
