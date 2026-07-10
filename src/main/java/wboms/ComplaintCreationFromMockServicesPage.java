@@ -163,7 +163,7 @@ public class ComplaintCreationFromMockServicesPage extends BaseTest {
 
 	      ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-	      page.waitForSelector("table#tbl133636 tr.jqgrow");
+	 //     page.waitForSelector("table#tbl133636 tr.jqgrow");
  
           System.out.println("Extracting data from the grid...");
  

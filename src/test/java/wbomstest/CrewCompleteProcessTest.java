@@ -19,7 +19,7 @@ login.login();
 
 CrewCompleteProcessPagee crewProcess=new CrewCompleteProcessPagee();
 
-crewProcess.createComplaintFromMockService();
+crewProcess.createComplaintFromAPI();
 crewProcess.selectProject();
 crewProcess.verifyLatestComplaintFromGrid();
 
@@ -27,6 +27,16 @@ crewProcess.assignCrewToComplaint();
 crewProcess.verifyLatestComplaintFromGrid();
 crewProcess.changeCrewToComplaint();
 crewProcess.startCrewCompleteProcess();
+crewProcess.logoutCurrentUser();
+login.login(); 
+crewProcess.selectProject();
+crewProcess.verifyLatestComplaintFromGrid(); 
+crewProcess.verifyDtFaultGridData();
+crewProcess.validateFaultyEquipmentAndAutoPopulatedDetails();
+crewProcess.verifyDtFaultGridData();
+crewProcess.removeFaultyEquipmentAndAutoPopulatedDetails();
+login.closeBrowser();
+
 
 System.out.println("****** CREW COMPLETE PROCESS TEST COMPLETED ******");
 System.out.println();

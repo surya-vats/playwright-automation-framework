@@ -24,7 +24,7 @@ public void verifyComplaintDashboardFlow() {
 
 	ComplaintDashboardValidationPage dashboard=new ComplaintDashboardValidationPage();
 
-	dashboard.selectProject();
+	dashboard.selectProject(); 
 
 	dashboard.readComplaintDashboardCounts(); // Before
 
@@ -32,7 +32,7 @@ public void verifyComplaintDashboardFlow() {
 
 	dashboard.refreshDashboard();
 
-	dashboard.readComplaintDashboardCounts(); // After Complaint
+dashboard.readComplaintDashboardCounts(); // After Complaint
 
 	dashboard.assignCrewToComplaint();
 
@@ -46,6 +46,7 @@ public void verifyComplaintDashboardFlow() {
 
 	dashboard.readComplaintDashboardCounts(); // After Outage Creation
 	dashboard.closeDtOutageToMaintainTestIndependence();
+	login.closeBrowser();
 
 	System.out.println();
 	System.out.println("TC-72 : PASS - Complaint Creation Count Validation");

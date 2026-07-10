@@ -17,14 +17,17 @@ public class ComplaintCreationAndGridVerificationTest {
 
 LoginPage login = new LoginPage();
 login.launchBrowser();
-login.login();
+
 
 		ComplaintCreationAndGridVerificationPage flow=
 				new ComplaintCreationAndGridVerificationPage();
 		
 		flow.createComplaintFromMockService();
+	
+		login.login();
 		flow.selectProject();
 		flow.verifyLatestComplaintFromGrid();
+		login.closeBrowser();
 		
 		System.out.println("**********  COMPLAINT CREATION AND GRID VERIFICATION COMPLETED **********");
 		System.out.println();

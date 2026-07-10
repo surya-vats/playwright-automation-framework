@@ -6,7 +6,7 @@ import wboms.LTCrewConsumerSideIssueClosurePage;
 import wboms.LoginPage;
 
 public class LTCrewConsumerSideIssueClosureTest {
-	@Test(priority = 1, description = "Validate complaint creation through API, project selection,"
+	@Test(priority = 1, description = " TC-126 COVERED, Validate complaint creation through API, project selection,"
 			+ " grid verification, crew assignment, consumer side issue closure by LT Crew and"
 			+ " verify complaint is removed from active complaint grid.")
 	public void validateLTCrewConsumerSideIssueClosureFlow() {
@@ -30,6 +30,8 @@ consumerFlow.openTotalComplaintsAndSelectAction();
 consumerFlow.complaintConsumerSideIssueFlow();
 consumerFlow.logoutCrewUser();
 consumerFlow.verifyComplaintClosedAfterConsumerSideIssueClosure();
+
+login.closeBrowser();
 
 
 

@@ -30,8 +30,8 @@ public class DTOutageManualComplaintMappingTest {
  dt.  openMockServicePage();
  dt. fillComplaintData();
  dt.openWbomsPage();
- dt.selectProject();
-dt.verifyLatestComplaintFromGrid();
+ dt.selectProject(); 
+dt.verifyLatestComplaintFromGrid(); 
  
 dt.verifyDtFaultGridData();
 

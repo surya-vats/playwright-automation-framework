@@ -29,9 +29,9 @@ faultDashboard.readFaultCounts("CONFIRMED FAULT");
 faultDashboard.validateThirtyThreeKvFaultCountAgainstGrid();
 faultDashboard.validateElevenKvFaultCountAgainstGrid();
 faultDashboard.validateDtFaultCountAgainstGrid();
-faultDashboard.validateLtFaultCountAgainstGrid();
+faultDashboard.validateLtFaultCountAgainstGrid(); 
 
-System.out.println();
+System.out.println(); 
 System.out.println("========== TC-77 UNASSIGNED FAULT VALIDATION ==========");
 
 faultDashboard.selectUnassignedFault();
@@ -54,7 +54,7 @@ faultDashboard.validateDtFaultCountAgainstGrid();
 faultDashboard.validateLtFaultCountAgainstGrid();
 
 
-System.out.println();
+System.out.println(); 
 System.out.println("========== CONFIRMED FAULT DASHBOARD VALIDATION COMPLETED ==========");
 System.out.println();
 }}

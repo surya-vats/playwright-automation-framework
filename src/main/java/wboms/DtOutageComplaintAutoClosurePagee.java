@@ -19,7 +19,7 @@ projectRole.scrollIntoViewIfNeeded();
 
 projectRole.click();
 page.waitForTimeout(4000);
-System.out.println("Project Selected");
+System.out.println("Project Selected"); 
 }
 
 public void readComplaintAndDtFaultCount() {
@@ -43,7 +43,7 @@ page.locator("#btncap139367").click();
 	page.waitForSelector("#modalIframe");
 	FrameLocator popupFrame=page.frameLocator("#modalIframe");
 	popupFrame.locator("#ctrl135672").waitFor(
-			new Locator.WaitForOptions().setTimeout(10000)
+			new Locator.WaitForOptions().setTimeout(10000)  
 			);
 	popupFrame.locator("#ctrl135672").selectOption("Create New Outage*");
 	
@@ -73,7 +73,7 @@ Locator gridWrapper=page.locator("#innerHTML133635");
 	gridWrapper.scrollIntoViewIfNeeded();
     page.waitForTimeout(3000);
 
-	page.locator("tr.jqgrow").first().waitFor();
+	page.locator("tr.jqgrow").first().waitFor(); 
 	System.out.println("DT FAULT GRID DATA");
 
 	Locator firstRow=page.locator("tr.jqgrow").first();
@@ -82,6 +82,11 @@ Locator gridWrapper=page.locator("#innerHTML133635");
 	System.out.println("Area/Feeder : "+visibleCells.nth(0).innerText().trim());
 	System.out.println("Fault ID : "+visibleCells.nth(1).innerText().trim());
 	System.out.println("Fault Type : "+visibleCells.nth(2).innerText().trim());
+	Assert.assertEquals(
+			visibleCells.nth(2).innerText().trim(),
+			"DT",
+			"Fault Type is not DT"
+			);
 	System.out.println("Faulty Equipment : "+visibleCells.nth(3).innerText().trim());
 	System.out.println("Crew : "+visibleCells.nth(4).innerText().trim());
 	System.out.println("Start Date : "+visibleCells.nth(5).innerText().trim());
@@ -167,7 +172,7 @@ public void closeDtOutage() {
 	System.out.println("DT Outage Closed Successfully");
 }
 
-	
+	   
 
 }
 

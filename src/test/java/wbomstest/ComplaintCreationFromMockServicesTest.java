@@ -11,7 +11,7 @@ import wboms.ComplaintCreationFromMockServicesPage;
 //import wboms.pages.ComplaintCreationFromMockServicesPage;
  
 public class ComplaintCreationFromMockServicesTest extends BaseTest{
-	@Test(priority = 0)
+	@Test(priority = 0) 
 	public void verifyComplaintsCreatedByMockService() {
 		ComplaintCreationFromMockServicesPage ob=new ComplaintCreationFromMockServicesPage(page);
 		ob.createComplaintByMockService();

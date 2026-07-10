@@ -18,9 +18,9 @@ login.login();
 
 ComplaintTransferToHtAndDivisionPage transfer = new ComplaintTransferToHtAndDivisionPage();
 
-transfer.createComplaintFromAPI();
+transfer.createComplaintFromAPI(); 
 
-transfer.selectProject();
+transfer.selectProject(); 
 
 transfer.verifyLatestComplaintFromGrid();
 
@@ -30,6 +30,7 @@ transfer.transferToHTTeam();
 transfer.backToProjectList();
 transfer.selectDivisionControlProject();	
 transfer.verifyComplaintFromDivisionRole();
+login.closeBrowser();
 
 System.out.println("TC-53 Verification : Complaint Successfully Transferred To HT Team");
 System.out.println("TC-54 Verification : Complaint Successfully Available In Division Control Dashboard");

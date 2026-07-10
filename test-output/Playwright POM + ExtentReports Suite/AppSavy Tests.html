@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>AppSavy Tests</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>34/0/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>10/2/0</td>
 </tr><tr>
-<td>Started on:</td><td>Thu Jun 04 17:06:35 IST 2026</td>
+<td>Started on:</td><td>Thu Jul 09 16:16:56 IST 2026</td>
 </tr>
-<tr><td>Total time:</td><td>2004 seconds (2004467 ms)</td>
+<tr><td>Total time:</td><td>1759 seconds (1759118 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -67,6 +67,105 @@ function toggleAllBoxes() {
 </tr>
 </table><p/>
 <small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='wbomstest.RolledUpDtTo11KvTest.validateRolledUpDtTo11KvOutageFlow()'><b>validateRolledUpDtTo11KvOutageFlow</b><br>Test class: wbomstest.RolledUpDtTo11KvTest<br>Test method: Verify multiple DT outages are rolled up into a single 11 KV outage and DT fault IDs are removed from DT grid after roll up - TC-148 Covered</td>
+<td><div><pre>java.lang.AssertionError: Second DT Fault Still Present In DT Grid expected [false] but found [true]
+	at wboms.RolledUpDtTo11KvPage.verifyDtFaultsRemovedAfterRollUp(RolledUpDtTo11KvPage.java:321)
+	at wbomstest.RolledUpDtTo11KvTest.validateRolledUpDtTo11KvOutageFlow(RolledUpDtTo11KvTest.java:39)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 30 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace2044825144", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace2044825144'><pre>java.lang.AssertionError: Second DT Fault Still Present In DT Grid expected [false] but found [true]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertFalse(Assert.java:79)
+	at wboms.RolledUpDtTo11KvPage.verifyDtFaultsRemovedAfterRollUp(RolledUpDtTo11KvPage.java:321)
+	at wbomstest.RolledUpDtTo11KvTest.validateRolledUpDtTo11KvOutageFlow(RolledUpDtTo11KvTest.java:39)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>138</td>
+<td>wbomstest.RolledUpDtTo11KvTest@6a6cb05c</td></tr>
+<tr>
+<td title='wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest.validateLtCrewOutageSingleComplaintUnmappingAndClosureFlow()'><b>validateLtCrewOutageSingleComplaintUnmappingAndClosureFlow</b><br>Test class: wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest<br>Test method: TC-159 Covered - Validate single complaint unmapping from LT outage and outage closure workflow</td>
+<td><div><pre>java.lang.AssertionError: All Complaints Not Mapped To LT Outage expected [1] but found [4]
+	at wboms.LtCrewOutageSingleComplaintUnmappingAndClosurePage.verifyLatestLtFaultGridData(LtCrewOutageSingleComplaintUnmappingAndClosurePage.java:411)
+	at wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest.validateLtCrewOutageSingleComplaintUnmappingAndClosureFlow(LtCrewOutageSingleComplaintUnmappingAndClosureTest.java:51)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1730337646", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1730337646'><pre>java.lang.AssertionError: All Complaints Not Mapped To LT Outage expected [1] but found [4]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertEqualsImpl(Assert.java:150)
+	at org.testng.Assert.assertEquals(Assert.java:132)
+	at org.testng.Assert.assertEquals(Assert.java:656)
+	at wboms.LtCrewOutageSingleComplaintUnmappingAndClosurePage.verifyLatestLtFaultGridData(LtCrewOutageSingleComplaintUnmappingAndClosurePage.java:411)
+	at wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest.validateLtCrewOutageSingleComplaintUnmappingAndClosureFlow(LtCrewOutageSingleComplaintUnmappingAndClosureTest.java:51)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>134</td>
+<td>wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest@34e9fd99</td></tr>
+</table><p>
 <table width='100%' border='1' class='invocation-passed'>
 <tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
 <tr><td><b>Test method</b></td>
@@ -76,175 +175,55 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='wbomstest.ComplaintCreationFromMockServicesTest.verifyCompaintCreatedAndComplaintAnalysis()'><b>verifyCompaintCreatedAndComplaintAnalysis</b><br>Test class: wbomstest.ComplaintCreationFromMockServicesTest</td>
+<td title='wbomstest.mapComplaintOptionOnFaultTest.validateLtComplaintMappingAndCrewSynchronizationFlow()'><b>validateLtComplaintMappingAndCrewSynchronizationFlow</b><br>Test class: wbomstest.mapComplaintOptionOnFaultTest<br>Test method: TC-134 || TC-136 || TC-155 || TC-201 Covered - Validate LT complaint manual mapping with existing DT fault, crew allocation on DT outage, automatic crew synchronization on mapped complaint, and DT fault validation after mapping.</td>
 <td></td>
-<td>14</td>
-<td>wbomstest.ComplaintCreationFromMockServicesTest@7c9d8e2</td></tr>
+<td>119</td>
+<td>wbomstest.mapComplaintOptionOnFaultTest@38425407</td></tr>
 <tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.loginNewUserInvalidPassword_WhiteSpaces()'><b>loginNewUserInvalidPassword_WhiteSpaces</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
+<td title='wbomstest.LtToDtComplaintMappingTest.validateLtToDtComplaintMappingFlow()'><b>validateLtToDtComplaintMappingFlow</b><br>Test class: wbomstest.LtToDtComplaintMappingTest<br>Test method: - TC-143 Covered-Validate that a complaint can be unmapped from LT outage and mapped to DT outage successfully </td>
 <td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
+<td>237</td>
+<td>wbomstest.LtToDtComplaintMappingTest@54d9d12d</td></tr>
 <tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.loginAndcreateNewUser()'><b>loginAndcreateNewUser</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
+<td title='wbomstest.LtCrewOutageMultipleComplaintUnmappingAndClosureTest.validateLtCrewOutageMultipleComplaintUnmappingAndClosureFlow()'><b>validateLtCrewOutageMultipleComplaintUnmappingAndClosureFlow</b><br>Test class: wbomstest.LtCrewOutageMultipleComplaintUnmappingAndClosureTest<br>Test method: TC-137 || TC-140 || TC-142 || TC-170 Covered - Validate multiple complaint unmapping from LT outage and outage closure workflow</td>
 <td></td>
-<td>27</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
+<td>179</td>
+<td>wbomstest.LtCrewOutageMultipleComplaintUnmappingAndClosureTest@36ebc363</td></tr>
 <tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserValidCredentials()'><b>loginNewUserValidCredentials</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
+<td title='wbomstest.LtCrewOutageMultipleComplaintMappingAndClosureTest.validateLtCrewOutageMultipleComplaintMappingAndClosureFlow()'><b>validateLtCrewOutageMultipleComplaintMappingAndClosureFlow</b><br>Test class: wbomstest.LtCrewOutageMultipleComplaintMappingAndClosureTest<br>Test method: TC-139 || TC-48 || TC-158 Covered - Validate multiple LT complaints mapping with LT outage and automatic complaint closure workflow</td>
 <td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
+<td>173</td>
+<td>wbomstest.LtCrewOutageMultipleComplaintMappingAndClosureTest@22555ebf</td></tr>
 <tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserValidUsernameInvalidPass_whitespaces()'><b>loginNewUserValidUsernameInvalidPass_whitespaces</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
+<td title='wbomstest.NetworkElementLabelTest.verifyNetworkElementLabels()'><b>verifyNetworkElementLabels</b><br>Test class: wbomstest.NetworkElementLabelTest<br>Test method: TC-172 Covered - Verify Display Network Label functionality for Pole, DT and Edge on 11KV outage and close the outage successfully.</td>
 <td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
+<td>88</td>
+<td>wbomstest.NetworkElementLabelTest@702657cc</td></tr>
 <tr>
-<td title='wbomstest.ComplaintAnalysisSyncValidationTest.validateComplaintAnalysisSyncFlow()'><b>validateComplaintAnalysisSyncFlow</b><br>Test class: wbomstest.ComplaintAnalysisSyncValidationTest<br>Test method: Validate complaint analysis synchronization between Control Room and Crew users by verifying remark visibility, real-time data synchronization, and parallel outage analysis workflow. Covers TC-32 (Crew-Control Room Data Sync Validation) and TC-33 (Parallel Outage Analysis Validation).</td>
+<td title='wbomstest.LtCrewOutageSingleComplaintMappingAndClosureTest.validateLtCrewOutageComplaintMappingAndClosureFlow()'><b>validateLtCrewOutageComplaintMappingAndClosureFlow</b><br>Test class: wbomstest.LtCrewOutageSingleComplaintMappingAndClosureTest<br>Test method: TC-131 || TC-133 || TC-138 || TC-157 Covered - Validate LT crew outage creation, complaint mapping and automatic complaint closure workflow</td>
 <td></td>
-<td>156</td>
-<td>wbomstest.ComplaintAnalysisSyncValidationTest@15de0b3c</td></tr>
+<td>168</td>
+<td>wbomstest.LtCrewOutageSingleComplaintMappingAndClosureTest@45752059</td></tr>
 <tr>
-<td title='wbomstest.ComplaintToOutageCrewSyncTest.validateComplaintToCrewSyncFlow()'><b>validateComplaintToCrewSyncFlow</b><br>Test class: wbomstest.ComplaintToOutageCrewSyncTest<br>Test method: TC-46 Covered - Validate complaint to crew synchronization flow including complaint creation, crew assignment, crew dashboard verification, outage creation and outage mapping verification</td>
+<td title='wbomstest.LtCccOutageComplaintAutoClosureTest.validateLtOutageComplaintAutoClosureFlow()'><b>validateLtOutageComplaintAutoClosureFlow</b><br>Test class: wbomstest.LtCccOutageComplaintAutoClosureTest<br>Test method: TC-41 Covered -Validate complaint creation through API, LT outage creation from complaint, LT fault verification, LT outage closure and automatic complaint closure workflow.</td>
 <td></td>
-<td>225</td>
-<td>wbomstest.ComplaintToOutageCrewSyncTest@1a677343</td></tr>
+<td>74</td>
+<td>wbomstest.LtCccOutageComplaintAutoClosureTest@75d4a5c2</td></tr>
 <tr>
-<td title='wbomstest.ComplaintCreationFromMockServicesTest.verifyComplaintsCreatedByMockService()'><b>verifyComplaintsCreatedByMockService</b><br>Test class: wbomstest.ComplaintCreationFromMockServicesTest</td>
+<td title='wbomstest.MapMultipleComplaintOptionOnFaultTest.validateMultipleComplaintMappingAndCrewSynchronizationFlow()'><b>validateMultipleComplaintMappingAndCrewSynchronizationFlow</b><br>Test class: wbomstest.MapMultipleComplaintOptionOnFaultTest<br>Test method: TC-203 Covered - Validate multiple LT complaints are manually mapped with an existing DT fault, verify crew synchronization across all mapped complaints, and validate DT fault details after mapping.</td>
 <td></td>
-<td>33</td>
-<td>wbomstest.ComplaintCreationFromMockServicesTest@7c9d8e2</td></tr>
+<td>105</td>
+<td>wbomstest.MapMultipleComplaintOptionOnFaultTest@43bc63a3</td></tr>
 <tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.resetPasswordNewUserValidUsername2()'><b>resetPasswordNewUserValidUsername2</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
+<td title='wbomstest.LTCrewConsumerSideIssueClosureTest.validateLTCrewConsumerSideIssueClosureFlow()'><b>validateLTCrewConsumerSideIssueClosureFlow</b><br>Test class: wbomstest.LTCrewConsumerSideIssueClosureTest<br>Test method:  TC-126 COVERED, Validate complaint creation through API, project selection, grid verification, crew assignment, consumer side issue closure by LT Crew and verify complaint is removed from active complaint grid.</td>
 <td></td>
-<td>7</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
+<td>89</td>
+<td>wbomstest.LTCrewConsumerSideIssueClosureTest@292b08d6</td></tr>
 <tr>
-<td title='wbomstest.ComplaintCreationAndGridVerificationTest.validateComplaintCreationAndGridVerification()'><b>validateComplaintCreationAndGridVerification</b><br>Test class: wbomstest.ComplaintCreationAndGridVerificationTest<br>Test method: Validate Complaint Creation and Grid Verification</td>
+<td title='wbomstest.LtTo11KvComplaintMappingTest.validateLtComplaintTo11KvOutageMappingFlow()'><b>validateLtComplaintTo11KvOutageMappingFlow</b><br>Test class: wbomstest.LtTo11KvComplaintMappingTest<br>Test method: TC-144 || TC CoveredValidate LT complaint mapping with 11 KV outage and verify complaint count updates correctly on 11 KV fault grid - </td>
 <td></td>
-<td>83</td>
-<td>wbomstest.ComplaintCreationAndGridVerificationTest@f5958c9</td></tr>
-<tr>
-<td title='wbomstest.ComplaintExistingFaultMappingTest.verifyComplaintMappedWithExistingFault()'><b>verifyComplaintMappedWithExistingFault</b><br>Test class: wbomstest.ComplaintExistingFaultMappingTest<br>Test method: TC-49 Covered - Verify complaint is successfully mapped with existing DT fault using Map With Existing Fault functionality</td>
-<td></td>
-<td>123</td>
-<td>wbomstest.ComplaintExistingFaultMappingTest@6ed3ccb2</td></tr>
-<tr>
-<td title='wbomstest.LTCrewConsumerSideIssueClosureTest.validateLTCrewConsumerSideIssueClosureFlow()'><b>validateLTCrewConsumerSideIssueClosureFlow</b><br>Test class: wbomstest.LTCrewConsumerSideIssueClosureTest<br>Test method: Validate complaint creation through API, project selection, grid verification, crew assignment, consumer side issue closure by LT Crew and verify complaint is removed from active complaint grid.</td>
-<td></td>
-<td>126</td>
-<td>wbomstest.LTCrewConsumerSideIssueClosureTest@7eac9008</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserInvalidUsernameInvalidPass_AllCaps()'><b>loginNewUserInvalidUsernameInvalidPass_AllCaps</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.resetPasswordNewUserValidUserAndBothPasswordMismatch()'><b>resetPasswordNewUserValidUserAndBothPasswordMismatch</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
-<td></td>
-<td>7</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
-<tr>
-<td title='wbomstest.ComplaintCreationFromMockServicesTest.verifyComplaintClosure()'><b>verifyComplaintClosure</b><br>Test class: wbomstest.ComplaintCreationFromMockServicesTest</td>
-<td></td>
-<td>12</td>
-<td>wbomstest.ComplaintCreationFromMockServicesTest@7c9d8e2</td></tr>
-<tr>
-<td title='wbomstest.LtOutageComplaintAutoClosureFlowTest.validateLtOutageComplaintAutoClosureFlow()'><b>validateLtOutageComplaintAutoClosureFlow</b><br>Test class: wbomstest.LtOutageComplaintAutoClosureFlowTest<br>Test method: Validate complaint creation through API, LT outage creation from complaint, LT fault verification, LT outage closure and automatic complaint closure workflow.</td>
-<td></td>
-<td>109</td>
-<td>wbomstest.LtOutageComplaintAutoClosureFlowTest@4116aac9</td></tr>
-<tr>
-<td title='wbomstest.ComplaintConsumerSideIssueFlowTest.verifyComplaintCreationAndConsumerSideIssueFlow()'><b>verifyComplaintCreationAndConsumerSideIssueFlow</b><br>Test class: wbomstest.ComplaintConsumerSideIssueFlowTest<br>Test method: Verify Complaint Creation And Consumer Side Issue Flow Using API With Negative And Positive Validation Scenario</td>
-<td></td>
-<td>75</td>
-<td>wbomstest.ComplaintConsumerSideIssueFlowTest@179ece50</td></tr>
-<tr>
-<td title='wbomstest.ComplaintTransferToHtAndDivisionTest.verifyComplaintTransferToHtAndDivisionFlow()'><b>verifyComplaintTransferToHtAndDivisionFlow</b><br>Test class: wbomstest.ComplaintTransferToHtAndDivisionTest<br>Test method: TC-53 & TC-54 Covered - Verify complaint is successfully transferred from LT to HT Team and received in Division Control Room dashboard</td>
-<td></td>
-<td>125</td>
-<td>wbomstest.ComplaintTransferToHtAndDivisionTest@74e52ef6</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.loginNewUserInvalidPassword_BlankValue()'><b>loginNewUserInvalidPassword_BlankValue</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.loginNewUserInvalidPasswordOnlyAlphabets()'><b>loginNewUserInvalidPasswordOnlyAlphabets</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
-<tr>
-<td title='wbomstest.ComplaintCreationFromAPIAndClosureTest.verifyComplaintCreationFromAPIAndClosureFlow()'><b>verifyComplaintCreationFromAPIAndClosureFlow</b><br>Test class: wbomstest.ComplaintCreationFromAPIAndClosureTest<br>Test method: Verify complaint creation through API, validate complaint visibility in grid, close the complaint successfully and verify end-to-end complaint lifecycle.</td>
-<td></td>
-<td>78</td>
-<td>wbomstest.ComplaintCreationFromAPIAndClosureTest@9d5509a</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserInvalidUsernameInvalidPass_reversepass()'><b>loginNewUserInvalidUsernameInvalidPass_reversepass</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.loginNewUserValidCredentials()'><b>loginNewUserValidCredentials</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
-<tr>
-<td title='wbomstest.CrewAssignmentFlowTest.runCrewAssignmentFlow()'><b>runCrewAssignmentFlow</b><br>Test class: wbomstest.CrewAssignmentFlowTest<br>Test method:  TC-52 Covered -Validate successful complaint creation through Mock Service, complaint verification in grid, crew assignment and crew reassignment workflow.</td>
-<td></td>
-<td>110</td>
-<td>wbomstest.CrewAssignmentFlowTest@3b0090a4</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserInvalidUsernameInvalidPass_longerthan8char()'><b>loginNewUserInvalidUsernameInvalidPass_longerthan8char</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserInvalidUsernameInvalidPass_alphabets()'><b>loginNewUserInvalidUsernameInvalidPass_alphabets</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
-<tr>
-<td title='wbomstest.ComplaintCreationFromMockServicesTest.verifyOutageCreatd()'><b>verifyOutageCreatd</b><br>Test class: wbomstest.ComplaintCreationFromMockServicesTest</td>
-<td></td>
-<td>7</td>
-<td>wbomstest.ComplaintCreationFromMockServicesTest@7c9d8e2</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.reloginAfterChnagedPassword1()'><b>reloginAfterChnagedPassword1</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
-<td></td>
-<td>6</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
-<tr>
-<td title='wbomstest.CrewCompleteProcessTest.runCrewCompleteProcessTest()'><b>runCrewCompleteProcessTest</b><br>Test class: wbomstest.CrewCompleteProcessTest<br>Test method: Validate end-to-end crew completion process including complaint creation, complaint assignment, crew allocation, latest complaint verification, and crew completion workflow validation.</td>
-<td></td>
-<td>269</td>
-<td>wbomstest.CrewCompleteProcessTest@3cd3e762</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginAndcreateNewUser()'><b>loginAndcreateNewUser</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
-<td></td>
-<td>28</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
-<tr>
-<td title='wbomstest.DTFaultComplaintMappingTest.verifyDTManualComplaintMapping()'><b>verifyDTManualComplaintMapping</b><br>Test class: wbomstest.DTFaultComplaintMappingTest<br>Test method: TC-48 Covered - Verify complaint is successfully mapped with DT fault using Map Complaints functionality</td>
-<td></td>
-<td>118</td>
-<td>wbomstest.DTFaultComplaintMappingTest@62ddbd7e</td></tr>
-<tr>
-<td title='wbomstest.DtOutageComplaintAutoClosureTest.runDtOutageComplaintFlowTest()'><b>runDtOutageComplaintFlowTest</b><br>Test class: wbomstest.DtOutageComplaintAutoClosureTest<br>Test method: Validate complete DT Outage Auto Complaint Mapping and Auto Closure  including DT outage creation, automatic complaint mapping with active outage, DT fault grid validation, complaint analysis process, outage closure, and automatic complaint removal validation after DT outage closure.</td>
-<td></td>
-<td>175</td>
-<td>wbomstest.DtOutageComplaintAutoClosureTest@1fa121e2</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_No.loginNewUserInvalidPasswordSpecialCharecter()'><b>loginNewUserInvalidPasswordSpecialCharecter</b><br>Test class: wbomstest.CreateUserTest_LDAP_No</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_No@6200f9cb</td></tr>
-<tr>
-<td title='wbomstest.CreateUserTest_LDAP_Yes.loginNewUserValidUsernameInvalidPass_Blank()'><b>loginNewUserValidUsernameInvalidPass_Blank</b><br>Test class: wbomstest.CreateUserTest_LDAP_Yes</td>
-<td></td>
-<td>4</td>
-<td>wbomstest.CreateUserTest_LDAP_Yes@20d525</td></tr>
+<td>249</td>
+<td>wbomstest.LtTo11KvComplaintMappingTest@3c41ed1d</td></tr>
 </table><p>
 </body>
 </html>

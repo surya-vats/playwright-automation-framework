@@ -13,9 +13,10 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.RequestOptions;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
-public class ComplaintExistingFaultMappingPage extends BasePage {
+public class MapExistingFaultOptionOnComplaintPage extends BasePage {
 	
 	String latestComplaintNumber="";
+	String createdFaultId="";
 
 	private String getCookies() {
 	StringBuilder cookieHeader=new StringBuilder();
@@ -39,11 +40,11 @@ public class ComplaintExistingFaultMappingPage extends BasePage {
 	"COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 	"COMPLAINT_TYPE_CODE":"101",
 	"CONNECTION_STATUS":"ok",
-	"CONSUMER_ID":"106692718",
-	"CONSUMER_NAME":"ankit mehta",
-	"CRM_ID":"CRM101",
-	"DT_ID":"99I2P",
-	"FEEDER_ID":"0783",
+	"CONSUMER_ID":"154022302", // 154022302 for madhu   106692718 for chatra
+    "CONSUMER_NAME":"ankit mehta",
+    "CRM_ID":"CRM101",
+    "DT_ID":"99I7K",                        //99I2P dt of chtra        99I7K dt of madhu
+    "FEEDER_ID":"0787",                     //0783 chatra                   0787 madhu
 	"LANDMARK":"near post office",
 	"MOBILE_NUMBER":"9992233321",
 	"POLE_ID":"",
@@ -116,7 +117,7 @@ public void selectProject() {
 	page.waitForTimeout(6000);
 	System.out.println("Project Selected");
 	}
-	public void verifyLatestComplaintFromGrid() {
+	public void verifyLatestComplaintFromGridBeforeMapping(){
 	page.locator("div[id='btn_132958_1_All Complaints']").click();
 	page.waitForTimeout(7000);
 
@@ -140,8 +141,15 @@ public void selectProject() {
 	System.out.println("Registration Date : "+visibleCells.nth(5).innerText().trim());
 	System.out.println("Estimated Time Left : "+visibleCells.nth(6).innerText().trim());
 	System.out.println("Fault ID : "+visibleCells.nth(7).innerText().trim());
-	System.out.println("Fault Type : "+visibleCells.nth(8).innerText().trim());
-	System.out.println("Crew : "+visibleCells.nth(9).innerText().trim());
+	
+	String faultType=visibleCells.nth(8).innerText().trim();
+	System.out.println("Fault Type : "+faultType);
+	Assert.assertEquals(faultType,"Not Assigned","Complaint Already Mapped");
+	
+	String crewName=visibleCells.nth(9).innerText().trim();
+	System.out.println("Crew : "+crewName);
+	Assert.assertEquals(crewName,"Not Assigned","Crew Already Assigned");
+	
 	System.out.println("DT Name : "+visibleCells.nth(10).innerText().trim());
 	System.out.println("Reopen Complaint : "+visibleCells.nth(11).innerText().trim());
 	System.out.println("Complaint Analysis : "+visibleCells.nth(12).innerText().trim());
@@ -153,7 +161,7 @@ public void selectProject() {
 	System.out.println();
 	page.locator("#btncap139367").waitFor();	
 	page.locator("#btncap139367").click();
-	
+	page.waitForTimeout(5000);
 
 		page.waitForSelector("#modalIframe");
 		FrameLocator popupFrame=page.frameLocator("#modalIframe");
@@ -167,17 +175,17 @@ public void selectProject() {
 		popupFrame.locator("#ctrl137955").selectOption("GOBARDANGA");
 		page.waitForTimeout(3000);
 	    popupFrame.locator("#ctrl137953").waitFor();
-		popupFrame.locator("#ctrl137953").selectOption("CHATRA 11 KV");
+		popupFrame.locator("#ctrl137953").selectOption("MADHUSUDAN KATHI 11 KV");
 		page.waitForTimeout(3000);
 		popupFrame.locator("#ctrl137952").waitFor();
-		popupFrame.locator("#ctrl137952").selectOption("MATH, PAPILA");
+		popupFrame.locator("#ctrl137952").selectOption("DHAMATI DTW");
 	    popupFrame.locator("#ctrl133854").click();
 		page.waitForTimeout(3000);
 	   
 		System.out.println("-----DT OUTAGE CREATED SUCCESSFULLY-----");
 	}
 	
-	public void verifyDtFaultGridData() {
+	public void verifyDtFaultGridDataBeforeMapping() {
 		
 
 		System.out.println();
@@ -202,12 +210,21 @@ public void selectProject() {
 		Locator visibleCells=firstRow.locator("td:not([style*='display:none'])");
 
 		System.out.println("Area/Feeder : "+visibleCells.nth(0).innerText().trim());
-		System.out.println("Fault ID : "+visibleCells.nth(1).innerText().trim());
+	
+		createdFaultId=visibleCells.nth(1).innerText().trim();
+		System.out.println("Fault ID : "+createdFaultId);
+	
 		System.out.println("Fault Type : "+visibleCells.nth(2).innerText().trim());
+		
+	
 		System.out.println("Faulty Equipment : "+visibleCells.nth(3).innerText().trim());
 		System.out.println("Crew : "+visibleCells.nth(4).innerText().trim());
+		
+	
 		System.out.println("Start Date : "+visibleCells.nth(5).innerText().trim());
 		System.out.println("No Of Complaints : "+visibleCells.nth(6).innerText().trim());
+		
+	
 		System.out.println("Impacted Consumer : "+visibleCells.nth(7).innerText().trim());
 		System.out.println("Impacted DT : "+visibleCells.nth(8).innerText().trim());
 		System.out.println("DT/Feeder Code : "+visibleCells.nth(9).innerText().trim());
@@ -220,6 +237,54 @@ public void selectProject() {
 		System.out.println();
 
 		} 
+	public void assignCrewToDtOutage() {
+		System.out.println();
+		System.out.println("========== ASSIGNING CREW TO DT OUTAGE ==========");
+	
+		Locator faultRow=page.locator("tr.jqgrow").filter(new Locator.FilterOptions().setHasText(createdFaultId));
+		faultRow.waitFor();
+		Locator faultAnalysisButton=faultRow.locator("input[value='Fault Analysis']");
+		faultAnalysisButton.scrollIntoViewIfNeeded();
+		page.waitForTimeout(2000);
+		System.out.println("Opening Fault Analysis For Fault ID : "+createdFaultId);
+		faultAnalysisButton.click();
+		page.waitForTimeout(5000);
+		FrameLocator popupFrame=page.frameLocator("#modalIframe");
+		Locator actionDropdown=popupFrame.locator("#ctrl135672");
+		actionDropdown.waitFor();
+		actionDropdown.selectOption("Allocate VAN");
+		System.out.println("Searching Crew : Ankit LT Van");
+		Locator crewGrid=popupFrame.locator("xpath=//div[contains(@class,'ibox')][.//span[contains(text(),'Crew Details')] or .//div[contains(text(),'Crew Details')]]");
+		page.waitForTimeout(5000);
+		Locator crewRows=crewGrid.locator("tbody tr");
+		int rowCount=crewRows.count();
+		System.out.println("Total Crew Rows : "+rowCount);
+		boolean crewFound=false;
+		for(int i=0;i<rowCount;i++){
+		Locator row=crewRows.nth(i);
+		String rowText=row.innerText().trim();
+		if(rowText.toLowerCase().contains("Ankit LT Van".toLowerCase())){
+		crewFound=true;
+		System.out.println("Matching Crew Found : Ankit LT Van");
+		Locator selectButton=row.locator("input[value='Select']");
+		selectButton.scrollIntoViewIfNeeded();
+		page.waitForTimeout(2000);
+		selectButton.click(new Locator.ClickOptions().setForce(true));
+		page.waitForTimeout(3000);
+		System.out.println("Crew Selected Successfully");
+		break;
+		}
+		}
+		Assert.assertTrue(crewFound,"Crew Not Found : Ankit LT Van");
+		Locator submitButton=popupFrame.locator("#ctrl133854");
+		submitButton.scrollIntoViewIfNeeded();
+		System.out.println("Clicking Submit Button");
+		submitButton.click();
+		page.waitForTimeout(3000);
+		System.out.println("Crew Assigned Successfully");
+		System.out.println("========== CREW ASSIGNED TO DT OUTAGE ==========");
+		System.out.println();
+		}
 	
 	public void mapComplaintWithExistingFault() {
 
@@ -237,7 +302,7 @@ public void selectProject() {
 	complaintRow.waitFor();
 
 	Locator complaintAnalysisButton=complaintRow.locator("input[value='Complaint Analysis']");
-	complaintAnalysisButton.scrollIntoViewIfNeeded();
+	complaintAnalysisButton.scrollIntoViewIfNeeded(); 
 
 	page.waitForTimeout(2000);
 
@@ -254,13 +319,13 @@ public void selectProject() {
 			);
 	popupFrame.locator("#ctrl135672").selectOption("Map Existing Fault");
 	
-	
-	Locator lastSelectButton=popupFrame.locator(".btn.btn-primary.btn-sm.btn-gridtext").last();
-	lastSelectButton.scrollIntoViewIfNeeded();
+	Locator faultRow=popupFrame.locator("tr.jqgrow").filter(new Locator.FilterOptions().setHasText(createdFaultId));
+	faultRow.waitFor();
+	Locator selectButton=faultRow.locator("input[value='Select']");
+	selectButton.scrollIntoViewIfNeeded();
 	page.waitForTimeout(2000);
-
-	System.out.println("Selecting Last Existing Fault");
-	lastSelectButton.click();
+	System.out.println("Selecting Existing DT Fault : "+createdFaultId);
+	selectButton.click();
 
 	page.waitForTimeout(3000);
 	
@@ -269,6 +334,66 @@ public void selectProject() {
 	System.out.println("==========MAPPING COMPLAINT WITH EXISTING FAULT DONE  ==========");
 	System.out.println();
 }
+	
+	public void verifyLatestComplaintFromGridAfterMapping() {
+		page.locator("div[id='btn_132958_1_All Complaints']").click();
+		page.waitForTimeout(1000);
+		page.mouse().wheel(0,1500);
+		page.waitForTimeout(1000);
+		Locator complaintRow=page.locator("tr.jqgrow").filter(new Locator.FilterOptions().setHasText(latestComplaintNumber));
+		complaintRow.waitFor();
+		Locator visibleCells=complaintRow.locator("td:not([style*='display:none'])");
+		String actualFaultId=visibleCells.nth(7).innerText().trim();
+		String actualFaultType=visibleCells.nth(8).innerText().trim();
+		String crewName=visibleCells.nth(9).innerText().trim();
+		System.out.println();
+		System.out.println("========== COMPLAINT GRID DATA AFTER MAPPING ==========");
+		System.out.println("Expected Fault ID : "+createdFaultId);
+		System.out.println("Actual Fault ID : "+actualFaultId);
+		System.out.println("Actual Fault Type : "+actualFaultType);
+		System.out.println("Crew : "+crewName);
+		Assert.assertEquals(actualFaultId,createdFaultId,"Complaint Is Not Mapped With Expected DT Fault");
+		Assert.assertEquals(actualFaultType,"DT","Complaint Fault Type Is Not DT");
+		Assert.assertEquals(crewName,"Ankit LT Van","Crew Not Auto Populated");
+		System.out.println("Complaint Successfully Mapped With Existing DT Fault");
+		System.out.println();
+		}
+	
+	public void verifyDtFaultGridDataAfterMapping() {
+		page.waitForTimeout(2000);
+		page.locator("#ctrl139254").click();
+		System.out.println(">>Opening DT Fault Grid");
+		page.locator("[id='btn_132959_3_DT Fault']").click();
+		page.waitForTimeout(2000);
+		Locator gridWrapper=page.locator("#innerHTML133635");
+		gridWrapper.scrollIntoViewIfNeeded();
+		page.waitForTimeout(3000);
+		Locator faultRow=page.locator("tr.jqgrow").filter(new Locator.FilterOptions().setHasText(createdFaultId));
+		faultRow.waitFor();
+		System.out.println("========== DT FAULT GRID DATA AFTER MAPPING ==========");
+		Locator visibleCells=faultRow.locator("td:not([style*='display:none'])");
+		String faultId=visibleCells.nth(1).innerText().trim();
+		System.out.println("Fault ID : "+faultId);
+		Assert.assertEquals(faultId,createdFaultId,"Fault ID Mismatch");
+		String faultType=visibleCells.nth(2).innerText().trim();
+		System.out.println("Fault Type : "+faultType);
+		Assert.assertEquals(faultType,"DT","Fault Type Mismatch");
+		System.out.println("Faulty Equipment : "+visibleCells.nth(3).innerText().trim());
+		String crewName=visibleCells.nth(4).innerText().trim();
+		System.out.println("Crew : "+crewName);
+		Assert.assertEquals(crewName,"Ankit LT Van","Crew Mismatch");
+		System.out.println("Start Date : "+visibleCells.nth(5).innerText().trim());
+		String noOfComplaints=visibleCells.nth(6).innerText().trim();
+		System.out.println("No Of Complaints : "+noOfComplaints);
+		Assert.assertEquals(noOfComplaints,"1","Complaint Not Mapped To DT Fault");
+		System.out.println("Impacted Consumer : "+visibleCells.nth(7).innerText().trim());
+		System.out.println("Impacted DT : "+visibleCells.nth(8).innerText().trim());
+		System.out.println("DT/Feeder Code : "+visibleCells.nth(9).innerText().trim());
+		System.out.println("Backfeed : "+visibleCells.nth(10).innerText().trim());
+		System.out.println("Restored Consumer : "+visibleCells.nth(11).innerText().trim());
+		System.out.println("Fault Assign : "+visibleCells.nth(12).innerText().trim());
+		System.out.println();
+		}
 	
 	public void closeDtOutageToMaintainTestIndependence() {
 		System.out.println();
@@ -281,12 +406,12 @@ public void selectProject() {
 		page.locator("div[id*='btn_132959_3_DT'][id*='Fault']").click();
 		
 		Locator latestRow=page.locator("tr.jqgrow").first();
-		Locator complaintAnalysisButton=latestRow.locator("input[value='Fault Analysis']");
-		complaintAnalysisButton.scrollIntoViewIfNeeded();
+		Locator FA=latestRow.locator("input[value='Fault Analysis']");
+		FA.scrollIntoViewIfNeeded();
 		page.waitForTimeout(2000);
 		System.out.println("Opening Complaint Analysis");
-		complaintAnalysisButton.click();
-		page.waitForTimeout(5000);
+		FA.click();
+		page.waitForTimeout(5000); 
 		
 		FrameLocator popupFrame=page.frameLocator("#modalIframe");
 		popupFrame.locator("#ctrl135672").waitFor(

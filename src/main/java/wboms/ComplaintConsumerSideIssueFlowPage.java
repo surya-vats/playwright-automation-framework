@@ -52,11 +52,11 @@ String requestBody="""
 "COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 "COMPLAINT_TYPE_CODE":"101",
 "CONNECTION_STATUS":"ok",
-"CONSUMER_ID":"106692718",
+"CONSUMER_ID":"154022302", // 154022302 for madhu   106692718 for chatra
 "CONSUMER_NAME":"ankit mehta",
 "CRM_ID":"CRM101",
-"DT_ID":"99I2P",
-"FEEDER_ID":"0783",
+"DT_ID":"99I7K",                        //99I2P dt of chtra        99I7K dt of madhu
+"FEEDER_ID":"0787",                     //0783 chatra                   0787 madhu
 "LANDMARK":"near post office",
 "MOBILE_NUMBER":"9992233321",
 "POLE_ID":"",
@@ -79,10 +79,11 @@ long startTime=System.currentTimeMillis();
 
 APIResponse response=apiRequest.post(
 "https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
+//"http://13.233.23.54/wbomsstage/api/AppsavyRestService/PushdataJSONClient",
 RequestOptions.create()
 .setHeader("sid","444")
 .setHeader("pid","342")
-.setHeader("cid","1")
+.setHeader("cid","1") 
 .setHeader("uid","outage_api")
 .setHeader("roleid","1810")
 .setHeader("TokenKey","2021591e-a032-4ca9-999d-5e4008ca188b")
@@ -125,12 +126,13 @@ Locator projectRole=page.locator("text=CCC_CCR_6").last();
 projectRole.scrollIntoViewIfNeeded();
 
 projectRole.click();
-page.waitForTimeout(6000);
+page.waitForTimeout(6000); 
 System.out.println("Project Selected");
 }
 public void verifyLatestComplaintFromGrid() {
+	page.waitForTimeout(7000);
 page.locator("div[id='btn_132958_1_All Complaints']").click();
-page.waitForTimeout(7000);
+
 
 page.mouse().wheel(0,1500);
 page.waitForTimeout(3000);
@@ -179,7 +181,7 @@ System.out.println("Opening Complaint Analysis");
 
 complaintAnalysisButton.click();
 
-page.waitForTimeout(5000);
+page.waitForTimeout(5000); 
 
 System.out.println("Complaint Analysis Opened");
 FrameLocator popupFrame=page.frameLocator("#modalIframe");
@@ -205,15 +207,7 @@ page.waitForTimeout(3000);
 System.out.println("Complaint Closed Successfully");
 
 
-page.waitForTimeout(3000);
-page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
-page.waitForTimeout(5000);
-Locator projectRole=page.locator("text=CCC_CCR_6").last();
-projectRole.scrollIntoViewIfNeeded();
-page.waitForTimeout(2000);
-projectRole.click();
-
-System.out.println("Project Login Role Selected");
+page.locator("#ctrl139254").click();
 
 page.waitForTimeout(5000);
 page.locator("div[id='btn_132958_1_All Complaints']").click();

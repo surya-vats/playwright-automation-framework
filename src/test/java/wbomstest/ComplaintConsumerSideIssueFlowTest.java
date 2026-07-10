@@ -23,9 +23,10 @@ import wboms.LoginPage;
 ComplaintConsumerSideIssueFlowPage flow=new ComplaintConsumerSideIssueFlowPage();
 
 flow.createComplaintFromAPI();
-flow.selectProject();
+flow.selectProject(); 
 flow.verifyLatestComplaintFromGrid();
 flow.closeComplaintFromGrid();
+login.closeBrowser();
 
 
 
