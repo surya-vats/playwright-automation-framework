@@ -52,11 +52,11 @@ String requestBody="""
 "COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 "COMPLAINT_TYPE_CODE":"101",
 "CONNECTION_STATUS":"ok",
-"CONSUMER_ID":"106692718",
+"CONSUMER_ID":"154022302",
 "CONSUMER_NAME":"ankit mehta",
 "CRM_ID":"CRM101",
-"DT_ID":"99I2P",
-"FEEDER_ID":"0783",
+"DT_ID":"99I7K",
+"FEEDER_ID":"0787",
 "LANDMARK":"near post office",
 "MOBILE_NUMBER":"9992233321",
 "POLE_ID":"",
@@ -79,6 +79,7 @@ long startTime=System.currentTimeMillis();
 
 APIResponse response=apiRequest.post(
 "https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
+//"http://13.233.23.54/wbomsstage/api/AppsavyRestService/PushdataJSONClient",
 RequestOptions.create()
 .setHeader("sid","444")
 .setHeader("pid","342")
@@ -139,20 +140,35 @@ new Locator.FilterOptions().setHasText(latestComplaintNumber)
 );
 complaintRow.waitFor();
 
+
 Locator visibleCells=complaintRow.locator("td:not([style*='display:none'])");
 System.out.println();
 
 System.out.println("========== SEARCHING LATEST COMPLAINT ==========");
 System.out.println("Feeder : "+visibleCells.nth(0).innerText().trim());
 System.out.println("Complaint Number : "+visibleCells.nth(1).innerText().trim());
+
+String complaintNumberFromGrid=visibleCells.nth(1).innerText().trim();
+
+Assert.assertEquals(
+complaintNumberFromGrid,
+latestComplaintNumber,
+"Complaint Number Mismatch");
+
 System.out.println("CRM ID : "+visibleCells.nth(2).innerText().trim());
 System.out.println("Consumer ID : "+visibleCells.nth(3).innerText().trim());
 System.out.println("Complaint Subtype : "+visibleCells.nth(4).innerText().trim());
 System.out.println("Registration Date : "+visibleCells.nth(5).innerText().trim());
 System.out.println("Estimated Time Left : "+visibleCells.nth(6).innerText().trim());
 System.out.println("Fault ID : "+visibleCells.nth(7).innerText().trim());
-System.out.println("Fault Type : "+visibleCells.nth(8).innerText().trim());
-System.out.println("Crew : "+visibleCells.nth(9).innerText().trim());
+String faultType=visibleCells.nth(8).innerText().trim();
+System.out.println("Fault Type : "+faultType);
+Assert.assertEquals(faultType,"Not Assigned","Complaint Already Mapped To Fault");
+
+String crewName=visibleCells.nth(9).innerText().trim();
+System.out.println("Crew : "+crewName);
+Assert.assertEquals(crewName,"Not Assigned","Crew Should Not Be Assigned Before Allocation");
+
 System.out.println("DT Name : "+visibleCells.nth(10).innerText().trim());
 System.out.println("Reopen Complaint : "+visibleCells.nth(11).innerText().trim());
 System.out.println("Complaint Analysis : "+visibleCells.nth(12).innerText().trim());
@@ -294,56 +310,34 @@ public void logoutCrewUser() {
 }
 
 public void verifyComplaintClosedAfterConsumerSideIssueClosure() {
-	
-	 page.navigate("https://wboms.appsavy.com/");
-     page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-     page.locator("input[placeholder='UserID']")
-         .type("9992233321", new Locator.TypeOptions().setDelay(100));
-     page.locator("input[placeholder='Password']")
-         .type("Ankitmehta@123", new Locator.TypeOptions().setDelay(100));
-
-     page.locator("#btnlogin").click();
-     System.out.println("Verifying Complaint Closure After Consumer Side Issue Action");
-
+page.navigate("https://wboms.appsavy.com/");
+page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+page.locator("input[placeholder='UserID']").type("9992233321",new Locator.TypeOptions().setDelay(100));
+page.locator("input[placeholder='Password']").type("Ankitmehta@123",new Locator.TypeOptions().setDelay(100));
+page.locator("#btnlogin").click();
+System.out.println("========== VERIFYING COMPLAINT CLOSURE AFTER CONSUMER SIDE ISSUE ACTION ==========");
 page.waitForTimeout(3000);
-
-
-
 Locator projectRole=page.locator("text=CCC_CCR_6").last();
-
 projectRole.scrollIntoViewIfNeeded();
-
-page.waitForTimeout(2000);
-
+page.waitForTimeout(1000);
 projectRole.click();
-
-
-
-page.waitForTimeout(5000);
-
+page.waitForTimeout(2000);
 page.locator("div[id='btn_132958_1_All Complaints']").click();
-
 page.waitForTimeout(3000);
-
 page.mouse().wheel(0,1500);
-
 page.waitForTimeout(3000);
-
 Locator closedComplaint=page.locator("tr.jqgrow").filter(
 new Locator.FilterOptions().setHasText(latestComplaintNumber)
 );
-
 if(closedComplaint.count()==0){
-
-	System.out.println("Complaint Not Found In Active Grid");
-	System.out.println("YES Complaint Successfully Closed With Consumer Side Issue Action");
-
+System.out.println("Complaint Number : "+latestComplaintNumber);
+System.out.println("Complaint "+latestComplaintNumber+" Not Found In Active Grid");
+System.out.println("YES Complaint "+latestComplaintNumber+" Successfully Closed With Consumer Side Issue Action");
 System.out.println();
-
 }else{
-
-	System.out.println("Complaint Still Present In Active Grid");
-	System.out.println("Complaint NOT Closed With Consumer Side Issue Action");
-
+System.out.println("Complaint Number : "+latestComplaintNumber);
+System.out.println("Complaint "+latestComplaintNumber+" Still Present In Active Grid");
+System.out.println("Complaint "+latestComplaintNumber+" NOT Closed With Consumer Side Issue Action");
+Assert.fail("Complaint "+latestComplaintNumber+" Still Present In Active Grid After Consumer Side Issue Closure");
 }
 }}

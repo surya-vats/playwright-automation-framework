@@ -25,8 +25,8 @@ public class DtOutageComplaintAutoClosureTest {
 	login.launchBrowser();
 	login.login(); 
 
-	dt.selectProject();
-	System.out.println();
+	dt.selectProject();  
+	System.out.println(); 
 	System.out.println("========== BEFORE COMPLAINT CREATION ==========");
 	dt.readComplaintAndDtFaultCount();
 	dt.createDtOutage();
@@ -39,7 +39,7 @@ public class DtOutageComplaintAutoClosureTest {
 	dt.selectProject();
 	dt.readComplaintAndDtFaultCount();
 	dt.verifyDtFaultGridData();
-	System.out.println();
+	System.out.println(); 
 	System.out.println("========== AFTER SECOND COMPLAINT AUTO MAPPING ==========");
 	dt.openMockServicePage();
 	dt.fillComplaintData();

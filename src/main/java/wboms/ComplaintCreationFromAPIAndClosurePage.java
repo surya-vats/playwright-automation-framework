@@ -32,11 +32,11 @@ public class ComplaintCreationFromAPIAndClosurePage extends BasePage {
 	"COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 	"COMPLAINT_TYPE_CODE":"101",
 	"CONNECTION_STATUS":"ok",
-	"CONSUMER_ID":"106692718",
+	"CONSUMER_ID":"154022302",            //154022302 madhu  106692718 chatra
 	"CONSUMER_NAME":"ankit mehta",
 	"CRM_ID":"CRM101",
-	"DT_ID":"99I2P",                        //99I2P
-	"FEEDER_ID":"0783",                     //0783
+	"DT_ID":"99I7K",                 //99I2P dt of chtra        99I7K dt of madhu
+	"FEEDER_ID":"0787",              //0783 chatra                   0787 madhu
 	"LANDMARK":"near post office",
 	"MOBILE_NUMBER":"9992233321",
 	"POLE_ID":"",
@@ -58,6 +58,7 @@ public class ComplaintCreationFromAPIAndClosurePage extends BasePage {
 	long startTime=System.currentTimeMillis();
 
 	APIResponse response=apiRequest.post(
+		//	"http://13.233.23.54/wbomsstage/api/AppsavyRestService/PushdataJSONClient",
 	"https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
 	RequestOptions.create()
 	.setHeader("sid","444")
@@ -139,7 +140,7 @@ public void selectProject() {
 	System.out.println("Reopen Complaint : "+visibleCells.nth(11).innerText().trim());
 	System.out.println("Complaint Analysis : "+visibleCells.nth(12).innerText().trim());
 	System.out.println();
-	}
+	} 
 
 	public void closeComplaintFromGrid() {
 
@@ -174,23 +175,12 @@ public void selectProject() {
 	popupFrame.locator("#ctrl145811").selectOption("Transformer");
 	popupFrame.locator("#ctrl133854").click();
 	page.waitForTimeout(3000);
-	page.waitForSelector("#modal1frame",
-			new Page.WaitForSelectorOptions().setState(WaitForSelectorState.HIDDEN));
-	page.waitForSelector("#modal1frame",
-			new Page.WaitForSelectorOptions().setState(WaitForSelectorState.DETACHED));
+	
 	System.out.println("Complaint Closed Successfully");
 
 
-	page.waitForTimeout(3000);
-	page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
-	page.waitForTimeout(5000);
-	Locator projectRole=page.locator("text=CCC_CCR_6").last();
-	projectRole.scrollIntoViewIfNeeded();
-	page.waitForTimeout(2000);
-	projectRole.click();
 
-	System.out.println("Project Login Role Selected");
-
+	page.locator("#btncap139254").click();
 	page.waitForTimeout(5000);
 	page.locator("div[id='btn_132958_1_All Complaints']").click();
 	page.waitForTimeout(000);

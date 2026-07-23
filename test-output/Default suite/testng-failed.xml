@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="wbomstest.FaultyEquipmentValidationTest">
+      <class name="wbomstest.CrewAssignmentFlowTest">
         <methods>
-          <include name="validateFaultyEquipmentSelectionAndAutoPopulation"/>
+          <include name="runCrewAssignmentFlow"/>
         </methods>
-      </class> <!-- wbomstest.FaultyEquipmentValidationTest -->
+      </class> <!-- wbomstest.CrewAssignmentFlowTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

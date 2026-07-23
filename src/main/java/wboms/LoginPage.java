@@ -34,10 +34,17 @@ page.onDialog(dialog->{
 dialog.accept();
 });
 request=context.request();
+BasePage.page=page;
+BasePage.context=context;
+BasePage.request=request;
 System.out.println("Browser Launched Successfully");
 }
 
 public void login() {
+
+//	page.navigate("http://13.233.23.54/wbomsstage");
+//	page.locator("input[placeholder='UserID']").fill("8105949703");
+//	page.locator("input[placeholder='Password']").fill("Kumar@123");
 page.navigate("https://wboms.appsavy.com/");
 page.locator("input[placeholder='UserID']").fill("9155208902");
 page.locator("input[placeholder='Password']").fill("Surya@12345");
@@ -71,7 +78,7 @@ public void verifyLoggedInRole(String expectedRoleId) {
 }
 public void closeBrowser() {
 if(context!=null) {
-context.close();
+context.close(); 
 }
 if(browser!=null) {
 browser.close();

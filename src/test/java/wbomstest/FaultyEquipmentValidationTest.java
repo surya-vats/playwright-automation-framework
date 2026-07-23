@@ -11,8 +11,7 @@ import wboms.LoginPage;
 
 public class FaultyEquipmentValidationTest extends BasePage {
 
-@Test(priority=1,description="Validate faulty equipment selection on map and auto populated asset details for 11KV outage")
-public void validateFaultyEquipmentSelectionAndAutoPopulation() {
+	@Test(priority=1,description="TC-83 & TC-84 || TC-170 Covered - Verify that the user can select a faulty DT asset from the map for an 11KV fault, mark it as faulty, and validate that the GIS Edge ID, Asset Name, Outage Status and Device Status are auto populated.")public void validateFaultyEquipmentSelectionAndAutoPopulation() {
 
 System.out.println("========== TC-83 & TC-84 STARTED ==========");
 
@@ -23,14 +22,18 @@ login.login();
 FaultyEquipmentValidationPage faultPage=new FaultyEquipmentValidationPage();
 
 faultPage.selectProject();
+faultPage.cleanupExistingOutages();
+faultPage.elevanKvOutage(); 
 
-faultPage.elevanKvOutage();
-
-faultPage.elevanKvFaultGridData();
+faultPage.verify11KvFaultGridDataBeforeFaultyEquipmentReporting();
 
 faultPage.validateFaultyEquipmentAndAutoPopulatedDetails();
 
-faultPage.elevanKvFaultGridData();
+faultPage.verify11KvFaultGridDataAfterFaultyEquipmentReporting();
+faultPage.verifySequenceOfEvent();
+//faultPage.closeOutageToMaintainTestIndependence();
+
+	  
 
 System.out.println("========== TC-83 & TC-84 COMPLETED ==========");
 }

@@ -70,11 +70,11 @@ public class ComplaintDashboardValidationPage extends BasePage {
 	"COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 	"COMPLAINT_TYPE_CODE":"101",
 	"CONNECTION_STATUS":"ok",
-	"CONSUMER_ID":"106692718",
+	"CONSUMER_ID":"102128628",
 	"CONSUMER_NAME":"ankit mehta",
 	"CRM_ID":"CRM101",
-	"DT_ID":"99I2P",                        //99I2P
-	"FEEDER_ID":"0783",                     //0783
+	"DT_ID":"99I6B",                        //99I2P
+	"FEEDER_ID":"0787",                     //0783
 	"LANDMARK":"near post office",
 	"MOBILE_NUMBER":"9992233321",
 	"POLE_ID":"",
@@ -97,6 +97,7 @@ public class ComplaintDashboardValidationPage extends BasePage {
 
 	APIResponse response=apiRequest.post(
 	"https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
+//	"http://13.233.23.54/wbomsstage/api/AppsavyRestService/PushdataJSONClient",
 	RequestOptions.create()
 	.setHeader("sid","444")
 	.setHeader("pid","342")
@@ -240,27 +241,26 @@ public class ComplaintDashboardValidationPage extends BasePage {
 	    	Locator complaintAnalysisButton=latestRow.locator("input[value='Complaint Analysis']");
 	    	complaintAnalysisButton.scrollIntoViewIfNeeded();
 	    	page.waitForTimeout(2000);
-	    	System.out.println("Opening Complaint Analysis");
+	    	System.out.println("Opening Complaint Analysis"); 
 	    	complaintAnalysisButton.click();
 	    	page.waitForTimeout(5000);
 	    	System.out.println("Complaint Analysis Opened");
 	    	
 	    	
 			FrameLocator popupFrame=page.frameLocator("#modalIframe");
-			popupFrame.locator("#ctrl135672").waitFor(
-					new Locator.WaitForOptions().setTimeout(10000)
-					);
+			popupFrame.locator("#ctrl135672").waitFor();
+					
 			popupFrame.locator("#ctrl135672").selectOption("Create New Outage*");
 			
 			popupFrame.locator("#ctrl137954").waitFor();
 			popupFrame.locator("#ctrl137954").selectOption("DT");
 
 
-			popupFrame.locator("#ctrl137953").selectOption("CHATRA 11 KV");
+			popupFrame.locator("#ctrl137953").selectOption("MADHUSUDAN KATHI 11 KV");
 			page.waitForTimeout(3000);
 			
 			popupFrame.locator("#ctrl137952").waitFor();
-			popupFrame.locator("#ctrl137952").selectOption("MATH, PAPILA");
+			popupFrame.locator("#ctrl137952").selectOption("PUBALI VODAFONE TOWER");
 
 
 			popupFrame.locator("#ctrl133854").click();

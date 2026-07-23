@@ -18,7 +18,7 @@ login.login();
 
 ComplaintToOutageCrewSyncPage syncPage=new ComplaintToOutageCrewSyncPage();
 
-syncPage.createComplaintFromAPI();
+syncPage.createComplaintFromAPI(); 
 syncPage.selectProject();
 syncPage.verifyLatestComplaintFromGrid();
 syncPage.assignCrewToComplaint();
@@ -36,6 +36,7 @@ syncPage.logoutCurrentUser();
 syncPage.loginWithCrewAndSelctProject();
 syncPage.verifyOutageMappedInCrewDashboard();
 syncPage.closeDtOutageToMaintainTestIndependence();  
+login.closeBrowser();
 
 System.out.println("========== TC-46 COMPLAINT TO CREW SYNC FLOW COMPLETED ==========");
 

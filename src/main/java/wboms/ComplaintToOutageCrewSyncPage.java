@@ -70,6 +70,7 @@ long startTime=System.currentTimeMillis();
 
 APIResponse response=apiRequest.post(
 "https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
+//"http://13.233.23.54/wbomsstage/api/AppsavyRestService/PushdataJSONClient",
 RequestOptions.create()
 .setHeader("sid","444")
 .setHeader("pid","342")
@@ -110,13 +111,13 @@ System.out.println("========== WBOMS COMPLAINT API COMPLETED ==========");
 
 public void selectProject() { 
 	
-	page.navigate("https://wboms.appsavy.com/Login/ProjectLogin");
+
 
 	page.waitForTimeout(1000);
 	Locator projectRole=page.locator("text=CCC_CCR_6").last();
 	projectRole.scrollIntoViewIfNeeded();
 
-	projectRole.click();
+	projectRole.click(); 
 	page.waitForTimeout(4000);
 	System.out.println("Project Selected");
 	}
