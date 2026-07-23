@@ -29,8 +29,8 @@ public class BaseTest {
         request = context.request();
 
         // 🔹 Open URL
-       page.navigate("http://devconfig.appsavy.com/ui");
-       // page.navigate("http://devui.appsavy.com/");
+        page.navigate("http://devconfig.appsavy.com/ui");
+
         // 🔹 Wait for login page
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
 

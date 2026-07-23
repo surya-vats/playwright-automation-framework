@@ -41,20 +41,41 @@ System.out.println("Browser Launched Successfully");
 }
 
 public void login() {
+
 //	page.navigate("http://13.233.23.54/wbomsstage");
 //	page.locator("input[placeholder='UserID']").fill("8105949703");
 //	page.locator("input[placeholder='Password']").fill("Kumar@123");
 page.navigate("https://wboms.appsavy.com/");
-page.locator("input[placeholder='UserID']").fill("9992233321");
-page.locator("input[placeholder='Password']").fill("Ankitmehta@123");
+page.locator("input[placeholder='UserID']").fill("9155208902");
+page.locator("input[placeholder='Password']").fill("Surya@12345");
 page.locator("#btnlogin").click();
+
+page.waitForLoadState(com.microsoft.playwright.options.LoadState.NETWORKIDLE);
 
 BasePage.page=page;
 BasePage.context=context;
 BasePage.request=request;
 System.out.println(" Login Successful");
 }
+public void verifyLoggedInRole(String expectedRoleId) {
+    page.locator(".dropdown-toggle").first().click();
 
+    String actualRoleText = page.getByRole(
+            com.microsoft.playwright.options.AriaRole.LINK,
+            new Page.GetByRoleOptions().setName(expectedRoleId)
+    ).textContent();
+
+    // textContent() picks up nested element text (e.g. " DM") — normalize it
+    String normalizedText = actualRoleText.trim().replaceAll("\\s+", " ");
+
+    org.testng.Assert.assertTrue(
+            normalizedText.contains(expectedRoleId),
+            "Logged-in role/user ID does not match expected value. Found: [" + normalizedText + "]"
+    );
+  System.out.println("✅ Role verified successfully - Logged in as: " + normalizedText);
+
+    page.locator(".dropdown-toggle").first().click();
+}
 public void closeBrowser() {
 if(context!=null) {
 context.close(); 

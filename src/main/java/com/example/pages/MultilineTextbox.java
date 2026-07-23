@@ -63,7 +63,7 @@ public class MultilineTextbox {
 		            "FAILED: Caption is NOT expected to be visible but it is visible"
 		        );
 		    }
-	  }
+		}
 
 
 	  public void verifyMultilineTextboxDefaultValueIsPresent()
@@ -138,7 +138,7 @@ public class MultilineTextbox {
 		            "el => window.getComputedStyle(el).fontSize"
 		        );
 
-		    String expectedFontSize = "10px";
+		    String expectedFontSize = "25px";
 
 		    Assert.assertEquals(
 		        actualFontSize.trim(),
@@ -160,7 +160,7 @@ public class MultilineTextbox {
 
 		    Assert.assertEquals(
 		        actualColor,
-		        "rgb(187, 187, 187)",
+		        "rgb(175, 25, 25)",
 		        "Caption text color mismatch"
 		    );
 		}
@@ -175,7 +175,7 @@ public class MultilineTextbox {
 
 		    Assert.assertEquals(
 		        actualBgColor,
-		        "rgb(170, 170, 170)",
+		        "rgb(75, 75, 225)",
 		        "Caption background color mismatch"
 		    );
 		}
@@ -199,17 +199,15 @@ public class MultilineTextbox {
 	  
 	  public void verifyMultilineCaptionFontstyle() {
 
-		    Locator caption = page.locator("#lblCap109467");
+		    Locator caption = page.locator("#lblCap109467"); // SAME caption ID
 
-		    String actualFontStyle = (String) caption.evaluate(
-		        "el => window.getComputedStyle(el).fontStyle"
+		    String actualFontWeight = (String) caption.evaluate(
+		        "el => window.getComputedStyle(el).fontWeight"
 		    );
 
-		    System.out.println("Actual Font Style : " + actualFontStyle);
-
 		    Assert.assertTrue(
-		        actualFontStyle.equalsIgnoreCase("italic"),
-		        "Font is not Italic"
+		        Integer.parseInt(actualFontWeight) >= 700,
+		        "Font is not Bold"
 		    );
 		}
 

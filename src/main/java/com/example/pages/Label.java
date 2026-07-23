@@ -297,7 +297,41 @@ public class Label {
           Assert.fail("Invalid orientation value. Use 'horizontal' or 'vertical'");
       }
   }
-     
+     public void widthOfTheControl() {
+ 		int expectedWidth = 10;
+		 page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search")).fill("checkBox14Nov");
+	  	  page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("checkBox14Nov").setExact(true)).click();
+
+	  	  // 1️⃣ Locate element
+	      Locator label = page.locator("#lblCap108953");//chkbox5 caption
+	      label.waitFor();
+	      System.out.println("Element lblCap108953 found");
+
+	      // 2️⃣ Convert Locator → ElementHandle
+	      ElementHandle elementHandle = label.elementHandle();
+
+	      if (elementHandle == null) {
+	          Assert.fail("❌ ElementHandle is null for lblCap108953");
+	      }
+
+	      // 3️⃣ Get width (Appium getRect().getWidth() equivalent)
+	      double actualWidth = (double) page.evaluate(
+	              "el => el.getBoundingClientRect().width",
+	              elementHandle
+	      );
+
+	      System.out.println("Actual width : " + actualWidth);
+
+	      // 4️⃣ SAME formula as your Appium code
+	      double assignedWidth = (actualWidth / 47.0) * 10.0;
+	      System.out.println("assignedWidth : " + assignedWidth);
+
+	      // 5️⃣ SAME assertion logic
+	      Assert.assertTrue(
+	              (expectedWidth - 2) > assignedWidth || assignedWidth >= expectedWidth,
+	              "❌ Width validation failed for lblCap108953"//chkbox5 caption
+	      );
+	}
      public void checkboxEnabledStatus() {	
 		 page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search")).fill("checkBox14Nov");
 	  	  page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("checkBox14Nov").setExact(true)).click();

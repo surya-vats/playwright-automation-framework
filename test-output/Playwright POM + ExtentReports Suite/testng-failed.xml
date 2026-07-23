@@ -6,16 +6,14 @@
   </listeners>
   <test thread-count="5" name="AppSavy Tests(failed)">
     <classes>
-      <class name="wbomstest.RolledUpDtTo11KvTest">
+      <class name="tests.RadiobuttonApi">
         <methods>
-          <include name="validateRolledUpDtTo11KvOutageFlow"/>
+          <include name="verifyValueBackgroundColor"/>
+          <include name="setUp"/>
+          <include name="tearDown"/>
+          <include name="setup"/>
         </methods>
-      </class> <!-- wbomstest.RolledUpDtTo11KvTest -->
-      <class name="wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest">
-        <methods>
-          <include name="validateLtCrewOutageSingleComplaintUnmappingAndClosureFlow"/>
-        </methods>
-      </class> <!-- wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest -->
+      </class> <!-- tests.RadiobuttonApi -->
     </classes>
   </test> <!-- AppSavy Tests(failed) -->
 </suite> <!-- Failed suite [Playwright POM + ExtentReports Suite] -->
