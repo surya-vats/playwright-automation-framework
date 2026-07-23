@@ -1,24 +1,10 @@
 package com.example.pages;
-
-
-
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
-import org.junit.validator.PublicClassValidator;
 import org.testng.Assert;
-
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 public class Radiobutton {
-	
-	 private  Locator subjectCaption;
-	 private  Locator caption;
-	 private Locator cap_text;
-	 private Locator valuee_text;
+		
 	
 	
 	

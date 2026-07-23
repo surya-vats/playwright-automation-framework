@@ -39,13 +39,13 @@ public class CheckBoxTest extends BaseTest {
 		loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
 	}
 
-	//@Test(priority = 2, description = "Verify Admin Role Functionality")
-//	public void testAdminRole() {
+	@Test(priority = 2, description = "Verify Admin Role Functionality")
+	public void testAdminRole() {
 
-	//	adminRolePage.clickAdmin1();
-	//	log(Status.INFO, "Clicked on Admin1");
-	//	page.waitForTimeout(5000);
-//	}
+		adminRolePage.clickAdmin1();
+		log(Status.INFO, "Clicked on Admin1");
+		page.waitForTimeout(5000);
+	}
 	@Test(priority = 3, description = "Verify Control Test Functionality")
 	public void testControlTestProject() {
 

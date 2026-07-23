@@ -36,74 +36,12 @@ public class UIUtil {
       
     }
     
-    
-    public void textbox()
-    {
-    	
-    	page.locator("#span11773").click();
-    	page.locator("#a34110").click();
-    //	page.locator("#a34110").click();
-    	
-    }
-    
-    public void textboxafterapi() {
-        page.locator("#usericon").click();
-        page.locator("#btnbak").click();
-        page.locator("text=ADMIN[ ADMIN ]").click();
-        page.locator("#clpsBar").click();
-       page.locator("#span11773").click();
-    	page.locator("#a34110").click();
-    // page.locator("#a34089").click();
-    	
-        
-     
-    }
-    
-    public void multilineTextbox()
-    {
-    	
-    	page.locator("#span11773").click();
-    	page.locator("#a34109").click();
-  // 	page.locator("#a34089").click();
-    	
-    }
-    
-    public void multilinetextboxafterapi() {
-        page.locator("#usericon").click();
-        page.locator("#btnbak").click();
-        page.locator("text=ADMIN[ ADMIN ]").click();
-        page.locator("#clpsBar").click();
-        page.locator("#span11773").click();
-    	page.locator("#a34109").click();
-     // page.locator("#a34089").click();
-    	  }
-       
-    public void radioButton()
-    {
-    	
-    	page.locator("#span11773").click();
-      page.locator("#a34111").click();
-    //	page.locator("#a34089").click();
-    	
-    }
-    
-    public void radioButtonafterapi() {
-        page.locator("#usericon").click();
-        page.locator("#btnbak").click();
-        page.locator("text=ADMIN[ ADMIN ]").click();
-        page.locator("#clpsBar").click();
-      page.locator("#span11773").click();
-       	page.locator("#a34111").click();
-    	//page.locator("#a34089").click();
-  
-    	  }
-    
     public void headingLabel()
     {
     	
-        page.locator("#span11773").click();
-    	page.locator("#a34117").click();
-    //	page.locator("#a34089").click();
+    //	page.locator("#span11773").click();
+    //	page.locator("#a33768").click();
+    	page.locator("#a34049").click();
     	
     }
     
@@ -112,9 +50,9 @@ public class UIUtil {
         page.locator("#btnbak").click();
         page.locator("text=ADMIN[ ADMIN ]").click();
         page.locator("#clpsBar").click();
-        page.locator("#span11773").click();
-    	page.locator("#a34117").click();
-      //  page.locator("#a34089").click();
+       // page.locator("#span11773").click();
+    //	page.locator("#a33768").click();
+        page.locator("#a34049").click();
     	
         
     
@@ -122,93 +60,67 @@ public class UIUtil {
     
     
     
- 
+    public void textbox()
+    {
+    	
+    //	page.locator("#span11773").click();
+    //	page.locator("#a33762").click();
+    	page.locator("#a34049").click();
+    	
+    }
+    
+    public void textboxafterapi() {
+        page.locator("#usericon").click();
+        page.locator("#btnbak").click();
+        page.locator("text=ADMIN[ ADMIN ]").click();
+        page.locator("#clpsBar").click();
+      //  page.locator("#span11773").click();
+    //	page.locator("#a33762").click();
+     page.locator("#a34049").click();
+    	
+        
+     
+    }
+    
+    public void multilineTextbox()
+    {
+    	
+    //	page.locator("#span11773").click();
+    //	page.locator("#a33767").click();
+   	page.locator("#a34049").click();
+    	
+    }
+    
+    public void multilinetextboxafterapi() {
+        page.locator("#usericon").click();
+        page.locator("#btnbak").click();
+        page.locator("text=ADMIN[ ADMIN ]").click();
+        page.locator("#clpsBar").click();
+       // page.locator("#span11773").click();
+    	//page.locator("#a33767").click();
+      page.locator("#a34049").click();
+    	  }
+       
+    public void radioButton()
+    {
+    	
+    	//page.locator("#span11773").click();
+      //	page.locator("#a33766").click();
+    	page.locator("#a34049").click();
+    	
+    }
+    
+    public void radioButtonafterapi() {
+        page.locator("#usericon").click();
+        page.locator("#btnbak").click();
+        page.locator("text=ADMIN[ ADMIN ]").click();
+        page.locator("#clpsBar").click();
+   //   page.locator("#span11773").click();
+        //	page.locator("#a33766").click();
+    	page.locator("#a34049").click();
+  
+    	  }
        
     
-   public void labelButton()
-   {
-   	
-   	page.locator("#span11773").click();
-     page.locator("#a34118").click();
-  // 	page.locator("#a34118").click();
-   	
-   }
-   
-   public void LabelButtonafterapi() {
-       page.locator("#usericon").click();
-       page.locator("#btnbak").click();
-       page.locator("text=ADMIN[ ADMIN ]").click();
-       page.locator("#clpsBar").click();
-   page.locator("#span11773").click();
-       	page.locator("#a34118").click();
-  // 	page.locator("#a34089").click();
- 
-   	  }
-   
-   
-   public void Ccheckbox()
-   {
-   	
-   	page.locator("#span11773").click();
-     page.locator("#a34119").click();
- //  	page.locator("#a34089").click();
-   	
-   }
-   
-   public void Ccheckboxafterapi() {
-       page.locator("#usericon").click();
-       page.locator("#btnbak").click();
-       page.locator("text=ADMIN[ ADMIN ]").click();
-       page.locator("#clpsBar").click();
-     page.locator("#span11773").click();
-       page.locator("#a34119").click();
-  // 	page.locator("#a34089").click();
- 
-   	  }
-   
-   
-   public void Ccheckbox_dropdown()
-   {
-   	
-   	page.locator("#span11773").click();
-     page.locator("#a34120").click();
- //  	page.locator("#a34089").click();
-   	
-   }
-   
-   public void Ccheckbox_dropdownafterapi() {
-       page.locator("#usericon").click();
-       page.locator("#btnbak").click();
-       page.locator("text=ADMIN[ ADMIN ]").click();
-       page.locator("#clpsBar").click();
-     page.locator("#span11773").click();
-       page.locator("#a34120").click();
-  // 	page.locator("#a34089").click();
- 
-   	  }
-   
-   
-   
-   public void Grid()
-   {
-   	
-//   	page.locator("#span665").click();
-  //   	page.locator("#a33799").click();
-   	page.locator("#a34089").click();
-   	
-   }
-   
-   public void Gridafterapi() {
-       page.locator("#usericon").click();
-       page.locator("#btnbak").click();
-       page.locator("text=ADMIN[ ADMIN ]").click();
-       page.locator("#clpsBar").click();
-   //  page.locator("#span665").click();
-    //  	page.locator("#a33799").click();
-  	page.locator("#a34089").click();
- 
-   	  }
-   
-   
   
 }

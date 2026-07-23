@@ -19,8 +19,7 @@ LoginPage login = new LoginPage();
 login.launchBrowser();
 login.login();
 
-		ComplaintCreationAndGridVerificationPage flow=
-				new ComplaintCreationAndGridVerificationPage();
+		ComplaintCreationAndGridVerificationPage flow=  new ComplaintCreationAndGridVerificationPage();
 		
 		flow.createComplaintFromMockService();
 		flow.selectProject();

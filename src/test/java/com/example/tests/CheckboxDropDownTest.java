@@ -46,14 +46,14 @@ public class CheckboxDropDownTest extends BaseTest {
 		System.out.println("LINE..................................46");
 	}
 
-	//@Test(priority = 2, description = "Verify Admin Role Functionality")
-	///public void testAdminRole() {
+	@Test(priority = 2, description = "Verify Admin Role Functionality")
+	public void testAdminRole() {
 
-	//	adminRolePage.clickAdmin1();
-	//	System.out.println("LINE..................................53");
-	//	log(Status.INFO, "Clicked on Admin1");
-	//	page.waitForTimeout(2000);
-	//}
+		adminRolePage.clickAdmin1();
+		System.out.println("LINE..................................53");
+		log(Status.INFO, "Clicked on Admin1");
+		page.waitForTimeout(2000);
+	}
 
 	@Test(priority = 3, description = "Verify Control Test Functionality")
 	public void testControlTestProject() {
