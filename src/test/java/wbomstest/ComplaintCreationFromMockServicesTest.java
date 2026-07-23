@@ -7,8 +7,7 @@ import org.testng.annotations.Test;
 import wboms.BaseTest;
 import wboms.ComplaintCreationFromMockServicesPage;
  
-//import wboms.pages.BaseTest;
-//import wboms.pages.ComplaintCreationFromMockServicesPage;
+
  
 public class ComplaintCreationFromMockServicesTest extends BaseTest{
 	@Test(priority = 0) 

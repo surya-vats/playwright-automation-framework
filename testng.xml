@@ -70,19 +70,18 @@
 <!--      <class name="wbomstest.CrewCompleteProcessTest"/>-->
       
       
-<!--      <class name="wbomstest.DT_OutageRolledUp_to_11KV_Outage_Test"/>-->
-<!--      <class name="wbomstest.DtComplaintUnmappingImpactTest"/>-->
-<!--      <class name="wbomstest.DtLtMappedUnmappedComplaintClosureTest"/>-->
+      <class name="wbomstest.DtComplaintUnmappingImpactTest"/>
+      <class name="wbomstest.DtLtMappedUnmappedComplaintClosureTest"/>
        
-<!--<class name="wbomstest.DtMdmDownEventOutageFlowTest"/>-->
-<!--<class name="wbomstest.DtMdmDownUpEventOutageFlowTest"/>-->
-<!--<class name="wbomstest.DtMdmEventSuppressionUnderFeederOutageTest"/>-->
-<!--   <class name="wbomstest.DtOutageComplaintAutoClosureTest"/>-->
-<!--                   <class name="wbomstest.DtOutageComplaintAutoMapTest"/>-->
-<!--<class name="wbomstest.existingFaultOptionOnComplaintTest"/>-->
+<class name="wbomstest.DtMdmDownEventOutageFlowTest"/>
+<class name="wbomstest.DtMdmDownUpEventOutageFlowTest"/>
+<class name="wbomstest.DtMdmEventSuppressionUnderFeederOutageTest"/>
+   <class name="wbomstest.DtOutageComplaintAutoClosureTest"/>
+                   
+
 <!--    <class name="wbomstest.FaultDashboardTest"/>-->
-<!--        <class name="wbomstest.FaultyEquipmentValidationTest"/>-->
-<!--   <class name="wbomstest.IsolateFaultOptionTest"/>-->
+        <class name="wbomstest.FaultyEquipmentValidationTest"/>
+   <class name="wbomstest.IsolateFaultOptionTest"/>
 
 
 
@@ -93,21 +92,33 @@
 
                    
                    
-                   <class name="wbomstest.LtCccOutageComplaintAutoClosureTest"/>
-                    <class name="wbomstest.LTCrewConsumerSideIssueClosureTest"/>
-                    <class name="wbomstest.LtCrewOutageMultipleComplaintMappingAndClosureTest"/>
-                      <class name="wbomstest.LtCrewOutageMultipleComplaintUnmappingAndClosureTest"/>
-                      <class name="wbomstest.LtCrewOutageSingleComplaintMappingAndClosureTest"/>
-                      <class name="wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest"/>
-                         <class name="wbomstest.LtTo11KvComplaintMappingTest"/>
-                              <class name="wbomstest.LtToDtComplaintMappingTest"/>
-                              <class name="wbomstest.mapComplaintOptionOnFaultTest"/>
-                              <class name="wbomstest.MapMultipleComplaintOptionOnFaultTest"/>
-                              <class name="wbomstest.NetworkElementLabelTest"/>
-                              <class name="wbomstest.RolledUpDtTo11KvTest"/>
+<!--                   <class name="wbomstest.LtCccOutageComplaintAutoClosureTest"/>-->
+<!--                    <class name="wbomstest.LTCrewConsumerSideIssueClosureTest"/>-->
+<!--                    <class name="wbomstest.LtCrewOutageMultipleComplaintMappingAndClosureTest"/>-->
+<!--                      <class name="wbomstest.LtCrewOutageMultipleComplaintUnmappingAndClosureTest"/>-->
+<!--                      <class name="wbomstest.LtCrewOutageSingleComplaintMappingAndClosureTest"/>-->
+<!--                      <class name="wbomstest.LtCrewOutageSingleComplaintUnmappingAndClosureTest"/>-->
+<!--                         <class name="wbomstest.LtTo11KvComplaintMappingTest"/>-->
+<!--                              <class name="wbomstest.LtToDtComplaintMappingTest"/>-->
+<!--                              <class name="wbomstest.mapComplaintOptionOnFaultTest"/>-->
+<!--                              <class name="wbomstest.MapMultipleComplaintOptionOnFaultTest"/>-->
+<!--                              <class name="wbomstest.NetworkElementLabelTest"/>-->
+<!--                              <class name="wbomstest.RolledUpDtTo11KvTest"/>-->
 <!--                         <class name="wbomstest.ComplaintCreationFromMockServicesTest"/>-->
 <!--                           <class name="wbomstest.CreateUserTest_LDAP_Yes"/>-->
 <!--    <class name="wbomstest.CreateUserTest_LDAP_No"/>-->
+
+<!--<class name="wbomstest.DtOutageComplaintAutoMapTest"/>-->
+<!--<class name="wbomstest.existingFaultOptionOnComplaintTest"/>-->
+
+
+
+<!--                         <class name="wbomstest.ComplaintCreationFromMockServicesTest"/>-->
+<!--                           <class name="wbomstest.CreateUserTest_LDAP_Yes"/>-->
+<!--    <class name="wbomstest.CreateUserTest_LDAP_No"/>-->
+<!--      <class name="wbomstest.DT_OutageRolledUp_to_11KV_Outage_Test"/>-->
+
+<!--<class name="uhbvntest.NoSupplyAutoSelectionTest"/>-->
         </classes>
     </test>
 </suite>

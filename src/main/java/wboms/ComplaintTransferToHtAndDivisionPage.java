@@ -33,11 +33,11 @@ public class ComplaintTransferToHtAndDivisionPage extends BasePage {
 	"COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 	"COMPLAINT_TYPE_CODE":"101",
 	"CONNECTION_STATUS":"ok",
-	"CONSUMER_ID":"106692718",
+	"CONSUMER_ID":"154022302", //154022302 madhu  106692718 chatra
 	"CONSUMER_NAME":"ankit mehta",
 	"CRM_ID":"CRM101",
-	"DT_ID":"99I2P",
-	"FEEDER_ID":"0783",
+	"DT_ID":"99I7K",     //      99I2P dt of chtra        99I7K dt of madhu
+	"FEEDER_ID":"0787",    //0783 chatra                   0787 madhu
 	"LANDMARK":"near post office",
 	"MOBILE_NUMBER":"9992233321",
 	"POLE_ID":"",

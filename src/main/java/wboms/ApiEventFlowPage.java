@@ -1,0 +1,150 @@
+package wboms;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import org.testng.Assert;
+
+import com.microsoft.playwright.APIRequestContext;
+import com.microsoft.playwright.APIResponse;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.RequestOptions;
+
+public class ApiEventFlowPage extends BasePage {
+	
+	
+	String latestComplaintNumber="";
+
+	private String getCookies() {
+	StringBuilder cookieHeader=new StringBuilder();
+	for(com.microsoft.playwright.options.Cookie cookie:context.cookies()){
+	cookieHeader.append(cookie.name)
+	.append("=")
+	.append(cookie.value)
+	.append("; ");
+	}
+	return cookieHeader.toString();
+	}
+
+	public void createComplaintFromAPI() {
+
+	System.out.println("========== WBOMS COMPLAINT API STARTED ==========");
+
+	String requestBody="""
+	{
+	"SID":"444",
+	"CCC_ID":"3154206",
+	"COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
+	"COMPLAINT_TYPE_CODE":"101",
+	"CONNECTION_STATUS":"ok",
+	"CONSUMER_ID":"154022302",            //154022302 madhu  106692718 chatra
+	"CONSUMER_NAME":"ankit mehta",
+	"CRM_ID":"CRM101",
+	"DT_ID":"99I7K",                 //99I2P dt of chtra        99I7K dt of madhu
+	"FEEDER_ID":"0787",              //0783 chatra                   0787 madhu
+	"LANDMARK":"near post office",
+	"MOBILE_NUMBER":"9992233321",
+	"POLE_ID":"",
+	"REMARKS":"Testing",
+	"TIME_STAMP":""
+	}
+	""";
+
+	System.out.println("Request Body : ");
+	System.out.println(requestBody);
+
+	APIRequestContext apiRequest=context.request();
+
+
+
+
+
+
+	long startTime=System.currentTimeMillis();
+
+	APIResponse response=apiRequest.post(
+		//	"http://13.233.23.54/wbomsstage/api/AppsavyRestService/PushdataJSONClient",
+	"https://wboms.appsavy.com/api/AppsavyRestService/PushdataJSONClient",
+	RequestOptions.create()
+	.setHeader("sid","444")
+	.setHeader("pid","342")
+	.setHeader("cid","1")
+	.setHeader("uid","outage_api")
+	.setHeader("roleid","1810")
+	.setHeader("TokenKey","2021591e-a032-4ca9-999d-5e4008ca188b")
+	.setHeader("Content-Type","application/json")
+	.setHeader("fid","12558")
+	.setHeader("Cookie",getCookies())
+	.setData(requestBody)
+
+	);
+
+	long endTime=System.currentTimeMillis();
+
+	long totalTime=endTime-startTime;
+
+	System.out.println("Status Code : "+response.status());
+	System.out.println("API Response Time : "+totalTime+" ms");
+	System.out.println("API Response Time : "+(totalTime/1000.0)+" sec");
+	String responseBody=response.text();
+	System.out.println("Response Body : ");
+	System.out.println(responseBody);
+
+	Assert.assertEquals(response.status(),200);
+	Assert.assertTrue(responseBody.contains("\"result\":\"1\""));
+	System.out.println("WBOMS Complaint API Verification : PASS");
+	Pattern pattern=Pattern.compile("OMS\\d+");
+	Matcher matcher=pattern.matcher(responseBody);
+	if(matcher.find()){
+
+	latestComplaintNumber=matcher.group();
+	System.out.println("Complaint Number Generated : "+latestComplaintNumber);}
+
+	System.out.println("========== WBOMS COMPLAINT API COMPLETED ==========");
+
+	}
+
+
+public void selectProject() {
+
+	page.waitForTimeout(5000);
+	Locator projectRole=page.locator("text=CCC_CCR_6").last();
+	projectRole.scrollIntoViewIfNeeded();
+
+	projectRole.click();
+	page.waitForTimeout(6000);
+	System.out.println("Project Selected");
+	}
+	public void verifyLatestComplaintFromGrid() {
+	page.locator("div[id='btn_132958_1_All Complaints']").click();
+	page.waitForTimeout(7000);
+
+	page.mouse().wheel(0,1500);
+	page.waitForTimeout(3000);
+	Locator complaintRow=page.locator("tr.jqgrow").filter(
+	new Locator.FilterOptions().setHasText(latestComplaintNumber)
+	);
+	System.out.println("Latest Complaint Number = " + latestComplaintNumber);
+	complaintRow.waitFor();
+
+	Locator visibleCells=complaintRow.locator("td:not([style*='display:none'])");
+	System.out.println();
+
+	System.out.println("========== SEARCHING LATEST COMPLAINT ==========");
+	System.out.println("Feeder : "+visibleCells.nth(0).innerText().trim());
+	System.out.println("Complaint Number : "+visibleCells.nth(1).innerText().trim());
+	System.out.println("CRM ID : "+visibleCells.nth(2).innerText().trim());
+	System.out.println("Consumer ID : "+visibleCells.nth(3).innerText().trim());
+	System.out.println("Complaint Subtype : "+visibleCells.nth(4).innerText().trim());
+	System.out.println("Registration Date : "+visibleCells.nth(5).innerText().trim());
+	System.out.println("Estimated Time Left : "+visibleCells.nth(6).innerText().trim());
+	System.out.println("Fault ID : "+visibleCells.nth(7).innerText().trim());
+	System.out.println("Fault Type : "+visibleCells.nth(8).innerText().trim());
+	System.out.println("Crew : "+visibleCells.nth(9).innerText().trim());
+	System.out.println("DT Name : "+visibleCells.nth(10).innerText().trim());
+	System.out.println("Reopen Complaint : "+visibleCells.nth(11).innerText().trim());
+	System.out.println("Complaint Analysis : "+visibleCells.nth(12).innerText().trim());
+	System.out.println();
+	} 
+
+}

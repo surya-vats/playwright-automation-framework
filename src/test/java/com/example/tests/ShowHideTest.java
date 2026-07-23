@@ -51,7 +51,7 @@ import com.example.pages.ShowHidePage;
 				   );
 				
 				
-				adminRolePage.clickAdmin1();
+		//		adminRolePage.clickAdmin1();
 				page.waitForTimeout(2000);
 			            controlTestProject.clipBar();
 				    	controlTestProject.searchbox();
@@ -194,4 +194,5 @@ import com.example.pages.ShowHidePage;
   }
   
  }
+
  

@@ -43,11 +43,11 @@ String requestBody="""
 "COMPLAINT_SUB_TYPE_CODE":"WB_ORSN",
 "COMPLAINT_TYPE_CODE":"101",
 "CONNECTION_STATUS":"ok",
-"CONSUMER_ID":"106692718",
+"CONSUMER_ID":"154022302",  //154022302 madhu  106692718 chatra
 "CONSUMER_NAME":"ankit mehta",
-"CRM_ID":"CRM101",
-"DT_ID":"99I2P",
-"FEEDER_ID":"0783",
+"CRM_ID":"CRM101",        
+"DT_ID":"99I7K",   //99I2P dt of chtra        99I7K dt of madhu
+"FEEDER_ID":"0787", //0783 chatra                   0787 madhu
 "LANDMARK":"near post office",
 "MOBILE_NUMBER":"9992233321",
 "POLE_ID":"",
@@ -323,17 +323,15 @@ System.out.println("Crew Assigned Successfully");
        		popupFrame.locator("#ctrl137954").selectOption("DT");
 
 
-       		popupFrame.locator("#ctrl137953").selectOption("CHATRA 11 KV");
-       		page.waitForTimeout(3000);
-       		
-       		popupFrame.locator("#ctrl137952").waitFor();
-       		popupFrame.locator("#ctrl137952").selectOption("MATH, PAPILA");
-
-
-       		popupFrame.locator("#ctrl133854").click();
-       		page.waitForTimeout(5000);
-       	   
-       	    System.out.println("DT Outage Created Successfully");
+       	   popupFrame.locator("#ctrl137953").waitFor();
+   		popupFrame.locator("#ctrl137953").selectOption("MADHUSUDAN KATHI 11 KV");
+   		page.waitForTimeout(3000);
+   		popupFrame.locator("#ctrl137952").waitFor();
+   		popupFrame.locator("#ctrl137952").selectOption("DHAMATI DTW");
+   	    popupFrame.locator("#ctrl133854").click();
+   		page.waitForTimeout(3000);
+   	   
+   		System.out.println("-----DT OUTAGE CREATED SUCCESSFULLY-----");
        	 System.out.println("========== CREATED DT Outage SUCCESSFULLY ==========  ");
       	System.out.println();
        	}

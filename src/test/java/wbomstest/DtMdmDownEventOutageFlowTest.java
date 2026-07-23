@@ -48,6 +48,8 @@ dtMdmFlow.selectProject();
 
 dtMdmFlow.verifyComplaintClosed(dtMdmFlow.getLatestComplaintNumber());
 dtMdmFlow.verifyFaultClosed(dtMdmFlow.getFaultId());
+login.closeBrowser();
+
 System.out.println();
 System.out.println("************************************************");
 System.out.println("TC-122 EXECUTED SUCCESSFULLY");

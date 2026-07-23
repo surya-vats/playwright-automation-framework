@@ -22,13 +22,14 @@ login.login();
 FaultyEquipmentValidationPage faultPage=new FaultyEquipmentValidationPage();
 
 faultPage.selectProject();
-faultPage.cleanupExistingOutages();
+
 faultPage.elevanKvOutage(); 
 
 faultPage.verify11KvFaultGridDataBeforeFaultyEquipmentReporting();
 
 faultPage.validateFaultyEquipmentAndAutoPopulatedDetails();
 
+faultPage.reportSecondFaultyEquipment();
 faultPage.verify11KvFaultGridDataAfterFaultyEquipmentReporting();
 faultPage.verifySequenceOfEvent();
 //faultPage.closeOutageToMaintainTestIndependence();

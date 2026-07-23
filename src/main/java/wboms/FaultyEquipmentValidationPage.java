@@ -135,18 +135,48 @@ public class FaultyEquipmentValidationPage extends BasePage {
 		System.out.println("Outage Status : "+firstOutageStatus);
 		System.out.println("Device Status : "+firstDeviceStatus);
 		Assert.assertTrue(firstOutageStatus.toLowerCase().contains("down"),"First DT Outage Status Is Not Down");
-		Assert.assertTrue(firstDeviceStatus.toLowerCase().contains("de-energized") || firstDeviceStatus.toLowerCase().contains("de energized"),"First DT Device Status Is Not De-energized");
+		Assert.assertTrue(firstDeviceStatus.toLowerCase().contains("de-energize"),
+				"First DT Device Status Is Not De-energize");
 		popupFrame.locator("#ctrl133854").click();
 		page.waitForTimeout(3000);
 		System.out.println("First DT Faulty Equipment Marked Successfully");
+		
+	}	
+	public void reportSecondFaultyEquipment() {
+		System.out.println();
+		System.out.println("===== REOPENING FAULT ANALYSIS FOR SECOND DT =====");
+
+		page.locator("#ctrl139254").click();
+		System.out.println(">>Opening 11KV Fault Grid");
+
+		page.locator("[id='btn_132959_2_11KV Fault']").click();
+		page.waitForTimeout(1000);
+
+		Locator gridWrapper = page.locator("#innerHTML133635");
+		gridWrapper.scrollIntoViewIfNeeded();
+		page.waitForTimeout(1000);
+
+		page.locator("tr.jqgrow").first().waitFor();
+
+		Locator firstRow = page.locator("tr.jqgrow").first();
+		firstRow.locator("input[value='Fault Analysis']").click();
+		page.waitForTimeout(3000);
+
+		FrameLocator popupFrame = page.frameLocator("#modalIframe");
+
+		System.out.println("Report Faulty Equipment");
 		popupFrame.locator("#ctrl135672").waitFor();
 		popupFrame.locator("#ctrl135672").selectOption("Report faulty equipment");
+
 		page.waitForTimeout(2000);
+
+	
 		page.locator("#modalIframe").contentFrame().getByRole(AriaRole.BUTTON,new FrameLocator.GetByRoleOptions().setName("Toggle fullscreen view")).click();
 		page.waitForTimeout(3000);
+		Locator map=page.locator("#modalIframe").contentFrame().locator(".gm-style");
 		map.hover();
 		page.waitForTimeout(2000);
-		Locator secondDtAsset=page.locator("#modalIframe").contentFrame().getByRole(AriaRole.BUTTON,new FrameLocator.GetByRoleOptions().setName("898-DT-078D-99I35-LTFDR - DTR of CHATRA SOUTH"));
+		Locator secondDtAsset=page.locator("#modalIframe").contentFrame().getByRole(AriaRole.BUTTON,new FrameLocator.GetByRoleOptions().setName("906-DT-078D-99I3C-LTFDR - DTR of NEAR MATH"));
 		secondDtAsset.scrollIntoViewIfNeeded();
 		System.out.println("Second DT Asset Visible On Map");
 		secondDtAsset.click();
@@ -166,7 +196,8 @@ public class FaultyEquipmentValidationPage extends BasePage {
 		System.out.println("Outage Status : "+secondOutageStatus);
 		System.out.println("Device Status : "+secondDeviceStatus);
 		Assert.assertTrue(secondOutageStatus.toLowerCase().contains("down"),"Second DT Outage Status Is Not Down");
-		Assert.assertTrue(secondDeviceStatus.toLowerCase().contains("de-energized") || secondDeviceStatus.toLowerCase().contains("de energized"),"Second DT Device Status Is Not De-energized");
+		Assert.assertTrue(secondDeviceStatus.toLowerCase().contains("de-energize"),
+				"Second DT Device Status Is Not De-energize");	
 		popupFrame.locator("#ctrl133854").click();
 		page.waitForTimeout(3000);
 		System.out.println("Second DT Faulty Equipment Marked Successfully");

@@ -51,7 +51,7 @@ import com.example.pages.ActiveInactivePage;
 				   );
 				
 				
-				adminRolePage.clickAdmin1();
+		//		adminRolePage.clickAdmin1();
 				page.waitForTimeout(2000);
 			            controlTestProject.clipBar();
 				    	controlTestProject.searchbox();

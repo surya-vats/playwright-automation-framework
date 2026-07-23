@@ -84,31 +84,33 @@ public class DtMdmEventSuppressionUnderFeederOutagepage extends BasePage {
 		page.locator("[id='btn_132959_2_11KV Fault']").click();
 		page.waitForTimeout(3000);
 
-		Locator faultRow=page.locator("tr.jqgrow").filter(
-		new Locator.FilterOptions().setHasText(feederId)
-		);
+		Locator faultRows = page.locator("tr.jqgrow").filter(
+				new Locator.FilterOptions().setHasText(feederId));
+
+		System.out.println("Matching 11KV Faults Found : " + faultRows.count());
+
+		Locator faultRow = faultRows.first();
 
 		faultRow.waitFor();
 		faultRow.scrollIntoViewIfNeeded();
 
+		Locator visibleCells = faultRow.locator("td:not([style*='display:none'])");
 
-		Locator visibleCells=faultRow.locator("td:not([style*='display:none'])");
-
-		System.out.println("Area/Feeder       : "+visibleCells.nth(0).innerText().trim());
-		System.out.println("Fault ID          : "+visibleCells.nth(1).innerText().trim());
-		System.out.println("Fault Type        : "+visibleCells.nth(2).innerText().trim());
-		System.out.println("Faulty Equipment  : "+visibleCells.nth(3).innerText().trim());
-		System.out.println("Crew              : "+visibleCells.nth(4).innerText().trim());
-		System.out.println("Start Date        : "+visibleCells.nth(5).innerText().trim());
-		System.out.println("No Of Complaints  : "+visibleCells.nth(6).innerText().trim());
-		System.out.println("Impacted Consumer : "+visibleCells.nth(7).innerText().trim());
-		System.out.println("Impacted DT       : "+visibleCells.nth(8).innerText().trim());
-		System.out.println("DT/Feeder Code    : "+visibleCells.nth(9).innerText().trim());
-		System.out.println("Backfeed          : "+visibleCells.nth(10).innerText().trim());
-		System.out.println("Restored Consumer : "+visibleCells.nth(11).innerText().trim());
+		System.out.println("Area/Feeder       : " + visibleCells.nth(0).innerText().trim());
+		System.out.println("Fault ID          : " + visibleCells.nth(1).innerText().trim());
+		System.out.println("Fault Type        : " + visibleCells.nth(2).innerText().trim());
+		System.out.println("Faulty Equipment  : " + visibleCells.nth(3).innerText().trim());
+		System.out.println("Crew              : " + visibleCells.nth(4).innerText().trim());
+		System.out.println("Start Date        : " + visibleCells.nth(5).innerText().trim());
+		System.out.println("No Of Complaints  : " + visibleCells.nth(6).innerText().trim());
+		System.out.println("Impacted Consumer : " + visibleCells.nth(7).innerText().trim());
+		System.out.println("Impacted DT       : " + visibleCells.nth(8).innerText().trim());
+		System.out.println("DT/Feeder Code    : " + visibleCells.nth(9).innerText().trim());
+		System.out.println("Backfeed          : " + visibleCells.nth(10).innerText().trim());
+		System.out.println("Restored Consumer : " + visibleCells.nth(11).innerText().trim());
 
 		System.out.println("------------------------------------------");
-		System.out.println("11KV Fault For Feeder "+feederId+" Verified Successfully");
+		System.out.println("Latest 11KV Fault For Feeder " + feederId + " Verified Successfully");
 		System.out.println("Grid Paused For Manual Observation");
 		System.out.println("==========================================");
 
@@ -202,6 +204,7 @@ public class DtMdmEventSuppressionUnderFeederOutagepage extends BasePage {
 	}
 	
 	public void closeElevenKvOutageToMaintainTestIndependence() {
+
 		System.out.println();
 		System.out.println("========== CLOSING 11KV OUTAGE TO MAINTAIN TEST INDEPENDENCE ==========");
 
@@ -210,21 +213,30 @@ public class DtMdmEventSuppressionUnderFeederOutagepage extends BasePage {
 		page.locator("[id='btn_132959_2_11KV Fault']").click();
 		page.waitForTimeout(3000);
 
-		Locator faultRow=page.locator("tr.jqgrow").filter(
-		new Locator.FilterOptions().setHasText(feederId)
-		);
+		Locator faultRows = page.locator("tr.jqgrow")
+				.filter(new Locator.FilterOptions().setHasText(feederId));
+
+		int matchingRows = faultRows.count();
+		System.out.println("Matching 11KV Faults Found : " + matchingRows);
+
+		if (matchingRows == 0) {
+			System.out.println("No 11KV Outage Found For Feeder : " + feederId);
+			return;
+		}
+
+		Locator faultRow = faultRows.first();
 
 		faultRow.waitFor();
 		faultRow.scrollIntoViewIfNeeded();
 
-		System.out.println("Opening Fault Analysis For Feeder : "+feederId);
+		System.out.println("Opening Fault Analysis For Latest Feeder : " + feederId);
 
-		Locator faultAnalysisButton=faultRow.locator("input[value='Fault Analysis']");
+		Locator faultAnalysisButton = faultRow.locator("input[value='Fault Analysis']");
 		faultAnalysisButton.click();
 
 		page.waitForTimeout(5000);
 
-		FrameLocator popupFrame=page.frameLocator("#modalIframe");
+		FrameLocator popupFrame = page.frameLocator("#modalIframe");
 
 		popupFrame.locator("#ctrl135672").waitFor();
 		popupFrame.locator("#ctrl135672").selectOption("Close*");
@@ -238,10 +250,9 @@ public class DtMdmEventSuppressionUnderFeederOutagepage extends BasePage {
 
 		page.waitForTimeout(3000);
 
-		System.out.println("11KV Outage Closed Successfully");
+		System.out.println("Latest 11KV Outage Closed Successfully");
 		System.out.println("========== 11KV OUTAGE CLOSED ==========");
 		System.out.println();
 	}
-
 
 }

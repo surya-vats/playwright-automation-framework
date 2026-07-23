@@ -1,3 +1,4 @@
+
 package com.example.tests;
 
 
@@ -54,8 +55,8 @@ public class GetDataTest extends BaseTest {
 			   );
 			
 			
-			adminRolePage.clickAdmin1();
-			page.waitForTimeout(2000);
+		//	adminRolePage.clickAdmin1();
+		//	page.waitForTimeout(2000);
 		            controlTestProject.clipBar();
 			    	controlTestProject.searchbox();
 			    	controlTestProject.getData();

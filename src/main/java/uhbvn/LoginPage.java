@@ -17,6 +17,7 @@ public Browser browser;
 public BrowserContext context;
 public Page page;
 public APIRequestContext request;
+public static String alertMessage;
 
 public void launchBrowser() {
 playwright=Playwright.create();
@@ -31,9 +32,14 @@ new Browser.NewContextOptions()
 .setViewportSize(null)
 );
 page=context.newPage();
-page.onDialog(dialog->{ 
+page.onDialog(dialog -> {
+
+alertMessage = dialog.message();
+
+System.out.println("Alert Message : " + alertMessage);
 
 dialog.accept();
+
 });
 request=context.request();
 BasePage.page=page;
@@ -44,12 +50,14 @@ System.out.println("Browser Launched Successfully");
 
 public void login() {
 
-page.navigate("https://chs.uhbvn.org.in/");
+page.navigate("https://chsuat.uhbvn.org.in/");
 page.waitForLoadState();
 page.waitForTimeout(3000);
 
-page.locator("#txtUserName").fill("8949140397");
-page.locator("#txtPassword").fill("@Password1#");
+//page.locator("#txtUserName").fill("8949140397");
+//page.locator("#txtPassword").fill("@Password1#");
+page.locator("#txtUserName").fill("9992233321");
+page.locator("#txtPassword").fill("Ankit@123");
 page.locator("#btnlogin").click();
 
 page.waitForLoadState();

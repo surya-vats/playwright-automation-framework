@@ -40,6 +40,8 @@ public class DtComplaintUnmappingImpactTest {
 		dt.verifyDtFaultGridDataAfterUnmapping();
 
 		dt.closeDtOutageToMaintainTestIndependence();
+		login.closeBrowser();
+
 
 		System.out.println("********** DT COMPLAINT UNMAPPING IMPACT TEST COMPLETED SUCCESSFULLY **********");
 	}
