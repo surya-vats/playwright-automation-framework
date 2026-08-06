@@ -71,7 +71,7 @@ public class ChnageStatusDeviceOptionPage extends BasePage {
 
 		);
 
-		long endTime = System.currentTimeMillis();
+		long endTime = System.currentTimeMillis(); 
 
 		long totalTime = endTime - startTime;
 

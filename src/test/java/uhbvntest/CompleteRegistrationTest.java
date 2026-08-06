@@ -7,7 +7,7 @@ import uhbvn.CompleteRegistrationPage;
 public class CompleteRegistrationTest {
 
 LoginPage login=new LoginPage();
-CompleteRegistrationPage noSupply=new CompleteRegistrationPage();
+CompleteRegistrationPage noSupply=new CompleteRegistrationPage(); 
 
 @Test(priority=1,description="TC_03 Covered - Verify No Supply complaint subtype is auto selected after selecting No Supply complaint type")
 public void verifyNoSupplyAutoSelection() {
@@ -21,7 +21,7 @@ login.login();
 
 noSupply.selectProjectAndRole();
 noSupply.openComplaintRegistrationPage();
-//noSupply.verifyNoSupplyAutoSelection();
+noSupply.verifyNoSupplyAutoSelection();
 
 System.out.println("********** TC_03 COMPLETED **********");
 System.out.println();
@@ -35,7 +35,7 @@ System.out.println();
 System.out.println("********** TC_04 STARTED **********");
 System.out.println("Verify all Complaint Types display their correct Complaint Sub Types");
 
-//noSupply.verifyComplaintTypeAndSubtypeMapping();
+noSupply.verifyComplaintTypeAndSubtypeMapping();
 
 System.out.println("********** TC_04 COMPLETED **********");
 System.out.println();
@@ -49,7 +49,7 @@ System.out.println();
 System.out.println("********** TC_05 STARTED **********");
 System.out.println("Verify Area Type changes automatically based on selected Area");
 
-//noSupply.verifyAreaTypeChangesBasedOnArea();
+noSupply.verifyAreaTypeChangesBasedOnArea();
 
 System.out.println("********** TC_05 COMPLETED **********");
 System.out.println();
@@ -63,7 +63,7 @@ System.out.println();
 System.out.println("********** TC_06 STARTED **********");
 System.out.println("verify Mobile Number validation and successful consumer searchV");
 
-//noSupply.verifyMobileNumberValidation();
+noSupply.verifyMobileNumberValidation();
 
 System.out.println("********** TC_06 COMPLETED **********");
 System.out.println();
@@ -77,7 +77,7 @@ System.out.println();
 System.out.println("********** TC_07 STARTED **********");
 System.out.println("Verify Consumer Search using Account Number and Mobile Number");
 
-//noSupply.verifyConsumerSearchByAccountAndMobileNumber();
+noSupply.verifyConsumerSearchByAccountAndMobileNumber();
 
 System.out.println("********** TC_07 COMPLETED **********");
 System.out.println();
@@ -91,7 +91,7 @@ System.out.println();
 System.out.println("********** TC_08 STARTED **********");
 System.out.println("Verify Mobile Number Search fetches consumer records from both CHS and CCB datasets");
 
-//noSupply.verifyMobileSearchReturnsRecordsFromCHSAndCCB();
+noSupply.verifyMobileSearchReturnsRecordsFromCHSAndCCB();
 
 System.out.println("********** TC_08 COMPLETED **********");
 System.out.println();
@@ -104,7 +104,7 @@ System.out.println();
 System.out.println("********** TC_09 STARTED **********");
 System.out.println("Verify Consumer Details are auto populated after selecting Area/Feeder record from Mobile Number search results");
 
-//noSupply.verifyConsumerDetailsAutoPopulateAfterSelectingAreaFeederRecord();
+noSupply.verifyConsumerDetailsAutoPopulateAfterSelectingAreaFeederRecord();
 
 System.out.println("********** TC_09 COMPLETED **********");
 System.out.println();
@@ -117,7 +117,7 @@ public void verifyAccountNumberValidationAndSuccessfulSearch() {
 	System.out.println("********** TC_10 STARTED **********");
 	System.out.println("Verify Account Number validation and successful consumer search");
 
-//	noSupply.verifyAccountNumberValidationAndSuccessfulSearch();
+	noSupply.verifyAccountNumberValidationAndSuccessfulSearch();
 
 	System.out.println("********** TC_10 COMPLETED **********");
 	System.out.println();
@@ -130,7 +130,7 @@ public void verifyAccountNumberSearchReturnsRecordsFromCHSAndCCB() {
 	System.out.println("********** TC_11 STARTED **********");
 	System.out.println("Verify Account Number Search fetches consumer records from both CHS and CCB datasets");
 
-	//noSupply.verifyAccountNumberSearchReturnsRecordsFromCHSAndCCB();
+	noSupply.verifyAccountNumberSearchReturnsRecordsFromCHSAndCCB();
 
 	System.out.println("********** TC_11 COMPLETED **********");
 	System.out.println();
@@ -144,7 +144,7 @@ public void verifyConsumerDetailsAutoPopulateAfterAccountNumberSearch() {
 	System.out.println("********** TC_12 STARTED **********");
 	System.out.println("Verify Consumer Details are auto populated after selecting Area/Feeder record from Account Number search results");
 
-//	noSupply.verifyConsumerDetailsAutoPopulateAfterAccountNumberSearch();
+	noSupply.verifyConsumerDetailsAutoPopulateAfterAccountNumberSearch();
 
 	System.out.println("********** TC_12 COMPLETED **********");
 	System.out.println();
@@ -159,7 +159,7 @@ public void verifyAreaSearchDisplaysAreaNamesBasedOnSelectedCircle() {
 	System.out.println("********** TC_13 | TC_14 STARTED **********");
 	System.out.println("Verify Area Search displays Area names only for selected Circle");
 
-//	noSupply.verifyAreaSearchDisplaysAreaNamesBasedOnSelectedCircle();
+	noSupply.verifyAreaSearchDisplaysAreaNamesBasedOnSelectedCircle();
 
 	System.out.println("********** TC_13 | TC_14 COMPLETED **********");
 	System.out.println();
@@ -174,7 +174,7 @@ public void verifyHierarchySelectionFromDropdown() {
 	System.out.println("********** TC_15 STARTED **********");
 	System.out.println("Verify Hierarchy Selection Manually From Dropdown");
 	
-//	noSupply.verifyHierarchySelectionFromDropdown();
+noSupply.verifyHierarchySelectionFromDropdown();
 
 	System.out.println("********** TC_15 COMPLETED **********");
 }
@@ -187,7 +187,7 @@ public void verifyEntryTextBoxInputDataTypeValidation() {
 	System.out.println("********** TC_16 STARTED **********");
 	System.out.println("Verify Entry Text Box Input Data Type Validation");
 
-//	noSupply.verifyEntryTextBoxInputDataTypeValidation();
+	noSupply.verifyEntryTextBoxInputDataTypeValidation();
 
 	System.out.println("********** TC_16 COMPLETED **********");
 	System.out.println();
@@ -198,7 +198,7 @@ public void verifyAccountNumberMandatoryForCommercialComplaint() {
 System.out.println();
 System.out.println("********** TC_18 STARTED **********");
 System.out.println("Verify Account Number Is Mandatory For Commercial Complaint");
-//noSupply.verifyAccountNumberMandatoryForCommercialComplaint();
+noSupply.verifyAccountNumberMandatoryForCommercialComplaint();
 System.out.println("********** TC_18 COMPLETED **********");
 System.out.println();
 }
@@ -208,7 +208,7 @@ public void verifyAccountNumberPatternValidation() {
 	System.out.println();
 	System.out.println("********** TC_19 STARTED **********");
 	System.out.println("Verify Account Number Field Accepts Only Numeric Characters");
-	//noSupply.verifyAccountNumberPatternValidation();
+	noSupply.verifyAccountNumberPatternValidation();
 	System.out.println("********** TC_19 COMPLETED **********");
 	System.out.println();
 }
@@ -221,7 +221,7 @@ public void verifyPendingComplaintRecordsOnSearchedMobileNumber() {
 	System.out.println("********** TC_22 STARTED **********");
 	System.out.println("Verify Pending Complaint Records On Searched Mobile Number");
 
-//	noSupply.verifyPendingComplaintRecordsOnSearchedMobileNumber();
+	noSupply.verifyPendingComplaintRecordsOnSearchedMobileNumber();
 
 	System.out.println("********** TC_22 COMPLETED **********");
 	System.out.println();
@@ -234,7 +234,7 @@ public void verifyMandatoryFieldValidations() {
 	System.out.println("********** TC_23 | TC_29 | TC_30 STARTED **********");
 	System.out.println("Verify Mandatory Field Validations On Complaint Registration Page");
 
-//	noSupply.verifyMandatoryFieldValidations();
+	noSupply.verifyMandatoryFieldValidations();
 
 	System.out.println("********** TC_23 | TC_29 | TC_30 COMPLETED **********");
 	System.out.println();
@@ -249,7 +249,7 @@ public void verifyModeIsPrefilledAndVisible() {
 	System.out.println("********** TC_24 STARTED **********");
 	System.out.println("Verify Mode Is Prefilled And Visible");
 
-//	noSupply.verifyModeIsPrefilledAndVisible();
+	noSupply.verifyModeIsPrefilledAndVisible();
 
 	System.out.println("********** TC_24 COMPLETED **********");
 	System.out.println();
@@ -264,14 +264,14 @@ System.out.println("Verify Complaint Registration And Concern Officer Visibility
 
 noSupply.registerComplaintAndStoreComplaintNumber(); 
 noSupply.switchToConcernOfficerProject();
-//noSupply.verifyComplaintReceivedByConcernOfficer();
-//noSupply.createLtFaultAndResolveComplaint();
-//noSupply.switchToBSKComplaintregistrationPage();
+noSupply.verifyComplaintReceivedByConcernOfficer();
+noSupply.createLtFaultAndResolveComplaint();
+noSupply.switchToBSKComplaintregistrationPage();
 
 System.out.println("********** TC_25 | TC_28 COMPLETED **********");
 System.out.println();
 
-}//
+}
 @Test(priority=19,description="TC_31 Covered - Verify Area Down or Individual Complaint field is not displayed for Voltage Fluctuation complaint subtype")
 public void verifyAreaDownFieldNotVisibleForVoltageFluctuationComplaint() {
 
@@ -279,7 +279,7 @@ public void verifyAreaDownFieldNotVisibleForVoltageFluctuationComplaint() {
 	System.out.println("********** TC_31 STARTED **********");
 	System.out.println("Verify Area Down Field Is Not Displayed For Voltage Fluctuation Complaint");
 
-//	noSupply.verifyAreaDownFieldNotVisibleForVoltageFluctuationComplaint();
+	noSupply.verifyAreaDownFieldNotVisibleForVoltageFluctuationComplaint();
 
 	System.out.println("********** TC_31 COMPLETED **********");
 	System.out.println();
@@ -293,7 +293,7 @@ System.out.println();
 System.out.println("********** TC_32 STARTED **********");
 System.out.println("Verify Supply Complaint Registration For Non Registered Consumer");
 
-//noSupply.registerComplaintForNonRegisteredConsumer();
+noSupply.registerComplaintForNonRegisteredConsumer();
 
 System.out.println("********** TC_32 COMPLETED **********");
 System.out.println();
@@ -308,8 +308,9 @@ System.out.println("********** TC_33 STARTED **********");
 System.out.println("Verify Registered Supply Complaint Is Automatically Updated In FMS Dashboard");
 
 noSupply.registerComplaintAndStoreComplaintNumber();
-//noSupply.verifyComplaintReceivedInFmsDashboard();
-//noSupply.createLtFaultAndResolveComplaint();
+noSupply.verifyComplaintReceivedInFmsDashboard();
+noSupply.createLtFaultAndResolveComplaint();
+noSupply.openComplaintRegistrationPage();
 
 System.out.println("********** TC_33 COMPLETED **********");
 System.out.println();
@@ -323,7 +324,7 @@ System.out.println();
 System.out.println("********** TC_36 STARTED **********");
 System.out.println("Verify Account Number Is Mandatory For Meter Complaint");
 
-//noSupply.verifyAccountNumberMandatoryForMeterComplaint();
+noSupply.verifyAccountNumberMandatoryForMeterComplaint();
 
 System.out.println("********** TC_36 COMPLETED **********");
 System.out.println();

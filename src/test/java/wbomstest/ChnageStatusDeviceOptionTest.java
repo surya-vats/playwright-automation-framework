@@ -14,7 +14,7 @@ login.launchBrowser();
 login.login();
 ChnageStatusDeviceOptionPage flow=new ChnageStatusDeviceOptionPage();
 flow.selectDivisionControlProject();
-flow.createelevanKvOutage();
+flow.createelevanKvOutage(); 
 flow.createComplaintFromAPI();
 flow.verifyLatest11KVFaultGridDataAfterAutoMap();
 flow.lineDisconnect();

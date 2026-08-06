@@ -96,7 +96,7 @@ complaintMapping.put("Issue of No Dues Certificates",Arrays.asList());
 complaintMapping.put("Others",Arrays.asList("Voltage Fluctuations no expansion/ enhancement of network involved","System Improvement -Possibility of Electrical Accident","System Improvement -Maintenance","Smart Meter Postpaid to Prepaid","Smart Meter Prepaid to Postpaid","Corruption","Misbehave of field staff","Others","Bill Payment Not Update","Change Registered Mobile Number","Correction of Address and Name","KYC issue"));
 for(Map.Entry<String,List<String>> entry:complaintMapping.entrySet()) {
 
-String complaintType=entry.getKey();
+String complaintType=entry.getKey(); 
 List<String> expectedSubTypes=entry.getValue();
 
 page.locator("#ctrl104329").selectOption(complaintType);
@@ -423,9 +423,11 @@ mobileNumberField.fill("9813206319");
 
 mobileSearchButton.click();
 
-page.waitForTimeout(3000);
+page.waitForLoadState();
+page.waitForTimeout(2000);
 
 detailsGridRows.first().waitFor();
+page.waitForTimeout(1000);
 detailsGridRows.first().scrollIntoViewIfNeeded();
 
 int rowCount=detailsGridRows.count();
@@ -447,24 +449,13 @@ Locator row=detailsGridRows.nth(i);
 row.scrollIntoViewIfNeeded();
 page.waitForTimeout(500);
 
-String name=row.locator("td[aria-describedby='tbl109493_NAME']").innerText().trim();
 String mobile=row.locator("td[aria-describedby='tbl109493_MOBILE_NO']").innerText().trim();
-String account=row.locator("td[aria-describedby='tbl109493_ACCOUNT_NO']").innerText().trim();
-String address=row.locator("td[aria-describedby='tbl109493_ADDRESS']").innerText().trim();
-String subdivision=row.locator("td[aria-describedby='tbl109493_SUBDIVISION']").innerText().trim();
-String area=row.locator("td[aria-describedby='tbl109493_AREA_NAME']").innerText().trim();
-String type=row.locator("td[aria-describedby='tbl109493_TYPE']").innerText().trim();
-String source=row.locator("td[aria-describedby='tbl109493_CCB_CHS']").innerText().trim();
 
+String source=row.locator("td[aria-describedby='tbl109493_CCB_OR_CHS'] label").innerText().trim();
 System.out.println("--------------------------------------");
 System.out.println("Row : "+(i+1));
-System.out.println("Name : "+name);
+
 System.out.println("Mobile Number : "+mobile);
-System.out.println("Account Number : "+account);
-System.out.println("Address : "+address);
-System.out.println("Subdivision : "+subdivision);
-System.out.println("Area/Feeder : "+area);
-System.out.println("Type : "+type);
 System.out.println("Source : "+source);
 
 Assert.assertEquals(mobile,"9813206319","Mobile Number Mismatch");
@@ -1471,332 +1462,245 @@ public void verifyMandatoryFieldValidations() {
 	System.out.println();
 	System.out.println("========== VERIFYING MANDATORY FIELD VALIDATIONS ==========");
 
-	Locator complaintType=page.locator("#ctrl104329");
-	Locator complaintSubType=page.locator("#ctrl104328");
-	Locator areaDown=page.locator("#ctrl104332");
-	Locator accountNumberSearchField=page.locator("#ctrl109489");
-	Locator mobileNumberSearchField=page.locator("#ctrl109491");
-	Locator mobileSearchButton=page.locator("#ctrl109490");
-	Locator consumerName=page.locator("#ctrl104356");
-	Locator address=page.locator("#ctrl104363");
-	Locator area=page.locator("#ctrl104346");
-	Locator remark=page.locator("#ctrl104367");
-	Locator submitButton=page.locator("#ctrl104369");
+	Locator complaintType = page.locator("#ctrl104329");
+	Locator complaintSubType = page.locator("#ctrl104328");
+	Locator areaDown = page.locator("#ctrl104332");
 
-	//******************** PREPARE COMPLAINT DATA ********************//
+	Locator accountNumber = page.locator("#ctrl109489");
+	Locator mobileSearch = page.locator("#ctrl109491");
+	Locator mobileSearchButton = page.locator("#ctrl109490");
 
-	System.out.println();
+	Locator consumerName = page.locator("#ctrl104356");
+	Locator address = page.locator("#ctrl104363");
+	Locator area = page.locator("#ctrl104346");
+	Locator remark = page.locator("#ctrl104367");
+	Locator submit = page.locator("#ctrl104369");
+
+	//--------------------------------------------------------
+	// STEP 1 : PREPARE DATA
+	//--------------------------------------------------------
+
 	System.out.println("--------------------------------------");
 	System.out.println("STEP 1 : PREPARE COMPLAINT DATA");
 
-	complaintType.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
 	complaintType.selectOption("No Supply");
-	page.waitForTimeout(1500);
-
-	String actualComplaintType=complaintType.locator("option:checked").textContent().trim();
-	String actualComplaintSubType=complaintSubType.locator("option:checked").textContent().trim();
-
-	System.out.println("Expected Complaint Type     : No Supply");
-	System.out.println("Actual Complaint Type       : "+actualComplaintType);
-	System.out.println("Expected Complaint Sub Type : No Supply");
-	System.out.println("Actual Complaint Sub Type   : "+actualComplaintSubType);
-
-	Assert.assertEquals(
-			actualComplaintType,
-			"No Supply",
-			"Complaint Type mismatch");
-
-	Assert.assertEquals(
-			actualComplaintSubType,
-			"No Supply",
-			"Complaint Sub Type is not auto selected");
-
-	areaDown.scrollIntoViewIfNeeded();
 	page.waitForTimeout(1000);
+
+	complaintSubType.selectOption("No Supply");
+	page.waitForTimeout(1000);
+
 	areaDown.selectOption("Individual");
 	page.waitForTimeout(1000);
 
-	String actualAreaDown=areaDown.locator("option:checked").textContent().trim();
+	accountNumber.clear();
+	mobileSearch.clear();
 
-	System.out.println("Expected Area Down : Individual");
-	System.out.println("Actual Area Down   : "+actualAreaDown);
+	String mobile = "77777" + (System.currentTimeMillis() % 100000);
 
-	Assert.assertEquals(
-			actualAreaDown,
-			"Individual",
-			"Area Down mismatch");
+	mobileSearch.fill(mobile);
 
-	accountNumberSearchField.clear();
-	mobileNumberSearchField.clear();
+	LoginPage.alertMessage = "";
 
-	mobileNumberSearchField.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	mobileNumberSearchField.fill("9992233321");
-
-	System.out.println("Searching Consumer Using Mobile Number : 9992233321");
-
-	mobileSearchButton.scrollIntoViewIfNeeded();
 	mobileSearchButton.click();
+
 	page.waitForTimeout(3000);
 
-	if(consumerName.inputValue().trim().isEmpty()) {
+	System.out.println("Search Alert = " + LoginPage.alertMessage);
 
-		Locator firstAreaFeederRecord=page.locator("#tbl109493 label.clickableLabel").first();
+	// Area Details
 
-		if(firstAreaFeederRecord.count()>0 && firstAreaFeederRecord.isVisible()) {
+	page.locator("#ctrl109495").selectOption("Ambala");
+	page.waitForTimeout(1000);
 
-			System.out.println("Selecting First Area/Feeder Record From Details Grid");
+	page.locator("#ctrl104340").selectOption("Ambala Cantt");
+	page.waitForTimeout(1000);
 
-			firstAreaFeederRecord.scrollIntoViewIfNeeded();
-			firstAreaFeederRecord.click();
-			page.waitForTimeout(3000);
-		}
-	}
+	page.locator("#ctrl104336").selectOption("Babyal");
+	page.waitForTimeout(1000);
 
-	String originalConsumerName=consumerName.inputValue().trim();
-	String originalAddress=address.inputValue().trim();
-	String originalArea=area.locator("option:checked").textContent().trim();
+	area.selectOption("Anand Nagar A");
+	page.waitForTimeout(2000);
 
-	System.out.println("Consumer Name Auto Populated : "+originalConsumerName);
-	System.out.println("Address Auto Populated       : "+originalAddress);
-	System.out.println("Area Auto Populated          : "+originalArea);
+	// Consumer Details
 
-	Assert.assertFalse(
-			originalConsumerName.isEmpty(),
-			"Consumer Name is not auto populated");
+	consumerName.clear();
+	consumerName.fill("Ankit");
 
-	Assert.assertFalse(
-			originalAddress.isEmpty(),
-			"Address is not auto populated");
+	page.locator("#ctrl104355").clear();
+	page.locator("#ctrl104355").fill(mobile);
 
-	Assert.assertFalse(
-			originalArea.isEmpty() || originalArea.equalsIgnoreCase("--Select--"),
-			"Area is not auto populated");
-
-	System.out.println("Complaint Data Prepared Successfully");
-
-	//******************** REMARK MANDATORY ********************//
-
-	System.out.println();
-	System.out.println("--------------------------------------");
-	System.out.println("STEP 2 : VERIFY REMARK MANDATORY VALIDATION");
+	address.clear();
+	address.fill("Hisar");
 
 	remark.scrollIntoViewIfNeeded();
 	page.waitForTimeout(1000);
-	remark.clear();
-
-	LoginPage.alertMessage="";
-
-	submitButton.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	submitButton.click();
-	page.waitForTimeout(1500);
-
-	String expectedRemarkAlert="Please Fill Any Remarks";
-	String actualRemarkAlert=LoginPage.alertMessage.trim();
-
-	System.out.println("Expected Alert : "+expectedRemarkAlert);
-	System.out.println("Actual Alert   : "+actualRemarkAlert);
-
-	Assert.assertEquals(
-			actualRemarkAlert,
-			expectedRemarkAlert,
-			"Incorrect Remark mandatory validation message");
-
-	System.out.println("Remark Mandatory Validation Verified Successfully");
 
 	remark.fill("Automation Testing");
 
-	//******************** ADDRESS MANDATORY ********************//
+	System.out.println("Complaint Data Prepared Successfully");
+	
+	//--------------------------------------------------------
+	// STEP 2 : REMARK
+	//--------------------------------------------------------
 
-	System.out.println();
 	System.out.println("--------------------------------------");
-	System.out.println("STEP 3 : VERIFY ADDRESS MANDATORY VALIDATION");
+	System.out.println("STEP 2 : VERIFY REMARK MANDATORY");
 
-	address.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
+	remark.click();
+	remark.press("Control+A");
+	remark.press("Backspace");
+
+	System.out.println("Remark Value = '" + remark.inputValue() + "'");
+
+	LoginPage.alertMessage = "";
+
+	submit.click();
+	page.waitForTimeout(1500);
+	Assert.assertEquals(
+			LoginPage.alertMessage.trim(),
+			"Please Fill Any Remarks");
+
+	System.out.println("Alert : " + LoginPage.alertMessage);
+
+	remark.fill("Automation Testing");
+	
+	//--------------------------------------------------------
+	// STEP 3 : ADDRESS
+	//--------------------------------------------------------
+
+	System.out.println("--------------------------------------");
+	System.out.println("STEP 3 : VERIFY ADDRESS MANDATORY");
+
 	address.clear();
 
-	LoginPage.alertMessage="";
+	LoginPage.alertMessage = "";
 
-	submitButton.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	submitButton.click();
+	submit.click();
 	page.waitForTimeout(1500);
 
-	String expectedAddressAlert="Please Enter Address";
-	String actualAddressAlert=LoginPage.alertMessage.trim();
-
-	System.out.println("Expected Alert : "+expectedAddressAlert);
-	System.out.println("Actual Alert   : "+actualAddressAlert);
-
 	Assert.assertEquals(
-			actualAddressAlert,
-			expectedAddressAlert,
-			"Incorrect Address mandatory validation message");
+			LoginPage.alertMessage.trim(),
+			"Please Enter Address");
 
-	System.out.println("Address Mandatory Validation Verified Successfully");
+	System.out.println("Alert : " + LoginPage.alertMessage);
 
-	address.fill(originalAddress);
+	address.fill("Hisar");
+	
+	//--------------------------------------------------------
+	// STEP 4 : CONSUMER NAME
+	//--------------------------------------------------------
 
-	//******************** CONSUMER NAME MANDATORY ********************//
-
-	System.out.println();
 	System.out.println("--------------------------------------");
-	System.out.println("STEP 4 : VERIFY CONSUMER NAME MANDATORY VALIDATION");
+	System.out.println("STEP 4 : VERIFY CONSUMER NAME MANDATORY");
 
-	consumerName.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
 	consumerName.clear();
 
-	LoginPage.alertMessage="";
+	LoginPage.alertMessage = "";
 
-	submitButton.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	submitButton.click();
+	submit.click();
 	page.waitForTimeout(1500);
 
-	String expectedConsumerNameAlert="Please Enter Consumer Name";
-	String actualConsumerNameAlert=LoginPage.alertMessage.trim();
-
-	System.out.println("Expected Alert : "+expectedConsumerNameAlert);
-	System.out.println("Actual Alert   : "+actualConsumerNameAlert);
-
 	Assert.assertEquals(
-			actualConsumerNameAlert,
-			expectedConsumerNameAlert,
-			"Incorrect Consumer Name mandatory validation message");
+			LoginPage.alertMessage.trim(),
+			"Please Enter Consumer Name");
 
-	System.out.println("Consumer Name Mandatory Validation Verified Successfully");
+	System.out.println("Alert : " + LoginPage.alertMessage);
 
-	consumerName.fill(originalConsumerName);
+	consumerName.fill("Ankit");
+	
+	//--------------------------------------------------------
+	// STEP 5 : COMPLAINT TYPE
+	//--------------------------------------------------------
 
-	//******************** COMPLAINT TYPE MANDATORY ********************//
-
-	System.out.println();
 	System.out.println("--------------------------------------");
-	System.out.println("STEP 5 : VERIFY COMPLAINT TYPE MANDATORY VALIDATION");
+	System.out.println("STEP 5 : VERIFY COMPLAINT TYPE MANDATORY");
 
-	complaintType.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	complaintType.selectOption("--Select--");
-	page.waitForTimeout(1000);
+	complaintType.selectOption("");
 
-	LoginPage.alertMessage="";
+	LoginPage.alertMessage = "";
 
-	submitButton.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	submitButton.click();
+	submit.click();
 	page.waitForTimeout(1500);
 
-	String expectedComplaintTypeAlert="Select Complaint Type";
-	String actualComplaintTypeAlert=LoginPage.alertMessage.trim();
-
-	System.out.println("Expected Alert : "+expectedComplaintTypeAlert);
-	System.out.println("Actual Alert   : "+actualComplaintTypeAlert);
-
 	Assert.assertEquals(
-			actualComplaintTypeAlert,
-			expectedComplaintTypeAlert,
-			"Incorrect Complaint Type mandatory validation message");
+			LoginPage.alertMessage.trim(),
+			"Select Complaint Type");
 
-	System.out.println("Complaint Type Mandatory Validation Verified Successfully");
+	System.out.println("Alert : " + LoginPage.alertMessage);
 
 	complaintType.selectOption("No Supply");
-	page.waitForTimeout(1500);
+	page.waitForTimeout(1000);
 
-	String restoredComplaintSubType=complaintSubType.locator("option:checked").textContent().trim();
+	complaintSubType.selectOption("No Supply");
+	page.waitForTimeout(1000);
 
-	System.out.println("Restored Complaint Type     : No Supply");
-	System.out.println("Restored Complaint Sub Type : "+restoredComplaintSubType);
+	//--------------------------------------------------------
+	// STEP 6 : AREA DOWN
+	//--------------------------------------------------------
 
-	Assert.assertEquals(
-			restoredComplaintSubType,
-			"No Supply",
-			"Complaint Sub Type is not restored");
-
-	//******************** AREA MANDATORY ********************//
-
-	System.out.println();
 	System.out.println("--------------------------------------");
-	System.out.println("STEP 6 : VERIFY AREA MANDATORY VALIDATION");
+	System.out.println("STEP 6 : VERIFY AREA DOWN MANDATORY");
 
-	area.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	area.selectOption("--Select--");
-	page.waitForTimeout(1000);
+	areaDown.selectOption("");
 
-	LoginPage.alertMessage="";
+	LoginPage.alertMessage = "";
 
-	submitButton.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	submitButton.click();
+	submit.click();
 	page.waitForTimeout(1500);
 
-	String expectedAreaAlert="Please Select Area.";
-	String actualAreaAlert=LoginPage.alertMessage.trim();
-
-	System.out.println("Expected Alert : "+expectedAreaAlert);
-	System.out.println("Actual Alert   : "+actualAreaAlert);
-
 	Assert.assertEquals(
-			actualAreaAlert,
-			expectedAreaAlert,
-			"Incorrect Area mandatory validation message");
+			LoginPage.alertMessage.trim(),
+			"Please Select Type.");
 
-	System.out.println("Area Mandatory Validation Verified Successfully");
-	
-	//******************** AREA DOWN / INDIVIDUAL MANDATORY ********************//
-
-	System.out.println();
-	System.out.println("--------------------------------------");
-	System.out.println("STEP 7 : VERIFY AREA DOWN / INDIVIDUAL MANDATORY VALIDATION");
-
-	area.selectOption(originalArea);
-	page.waitForTimeout(1000);
-
-	areaDown.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	areaDown.selectOption("--Select--");
-	page.waitForTimeout(1000);
-
-	LoginPage.alertMessage="";
-
-	submitButton.scrollIntoViewIfNeeded();
-	page.waitForTimeout(1000);
-	submitButton.click();
-	page.waitForTimeout(1500);
-
-	String expectedAreaDownAlert="Please Select Type.";
-	String actualAreaDownAlert=LoginPage.alertMessage.trim();
-
-	System.out.println("Expected Alert : "+expectedAreaDownAlert);
-	System.out.println("Actual Alert   : "+actualAreaDownAlert);
-
-	Assert.assertEquals(
-			actualAreaDownAlert,
-			expectedAreaDownAlert,
-			"Incorrect Area Down mandatory validation message");
-
-	System.out.println("Area Down Mandatory Validation Verified Successfully");
+	System.out.println("Alert : " + LoginPage.alertMessage);
 
 	areaDown.selectOption("Individual");
 	page.waitForTimeout(1000);
+	
+	//--------------------------------------------------------
+	// STEP 7 : AREA
+	//--------------------------------------------------------
 
-	System.out.println();
-	System.out.println("======================================================");
+	System.out.println("--------------------------------------");
+	System.out.println("STEP 7 : VERIFY AREA MANDATORY");
+
+	area.selectOption("");
+
+	LoginPage.alertMessage = "";
+
+	submit.click();
+	page.waitForTimeout(1500);
+
+	Assert.assertEquals(
+			LoginPage.alertMessage.trim(),
+			"Please Select Area.");
+
+	System.out.println("Alert : " + LoginPage.alertMessage);
+
+	area.selectOption("Anand Nagar A");
+	page.waitForTimeout(1000);
+
+	//--------------------------------------------------------
+	// FINAL SUBMIT
+	//--------------------------------------------------------
+
+	System.out.println("--------------------------------------");
+	System.out.println("FINAL SUBMIT");
+
+	LoginPage.alertMessage = "";
+
+	submit.click();
+	page.waitForTimeout(2000);
+
+	System.out.println("Final Alert : " + LoginPage.alertMessage);
+
+	Assert.assertTrue(
+			LoginPage.alertMessage.contains("UM")
+			|| LoginPage.alertMessage.contains("US"));
+
 	System.out.println("MANDATORY FIELD VALIDATIONS VERIFIED SUCCESSFULLY");
-	System.out.println("Remark        : Verified");
-	System.out.println("Address       : Verified");
-	System.out.println("Consumer Name : Verified");
-	System.out.println("Complaint Type: Verified");
-	System.out.println("Area          : Verified");
-	System.out.println("Area Down     : Verified");
-	System.out.println("======================================================");
+	System.out.println("=================================================");
 }
-
-
 
 public void registerComplaintAndStoreComplaintNumber() {
 System.out.println();
@@ -1939,6 +1843,19 @@ page.waitForTimeout(4000);
 
 System.out.println("Complaint Resolved Successfully");
 
+page.waitForTimeout(5000);// INDEPENDENTLY
+
+page.locator("#span980").click();
+System.out.println("Complaint Menu Opened");
+
+page.waitForTimeout(1000);
+
+page.locator("#a10178").click();
+System.out.println("Complaint Registration Page Opened");// INDEPENDENTLY
+
+page.waitForLoadState();
+page.waitForTimeout(1000);
+
 }
 
 public void switchToBSKComplaintregistrationPage() {
@@ -2051,7 +1968,7 @@ page.locator("#clpsBar").click();
 page.locator("#span1140").click();
 page.waitForTimeout(3000);
 
-page.locator("#a10195").click();
+page.locator("#a10195").click();  // FAULT DASHBOARD
 page.waitForLoadState();
 page.waitForTimeout(3000);
 
@@ -2073,6 +1990,10 @@ public void registerComplaintForNonRegisteredConsumer() {
 System.out.println();
 System.out.println("========== REGISTERING COMPLAINT FOR NON REGISTERED CONSUMER ==========");
 
+String mobileNumber = "77777" + (System.currentTimeMillis() % 100000);
+
+System.out.println("Generated Mobile Number : " + mobileNumber);
+
 page.reload();
 page.waitForLoadState();
 page.waitForTimeout(3000);
@@ -2087,9 +2008,9 @@ page.locator("#ctrl104332").selectOption("Individual");
 page.waitForTimeout(1000);
 
 // Non Registered Mobile Number
-page.locator("#ctrl109491").fill("7777766666");
+page.locator("#ctrl109491").fill(mobileNumber);
 page.waitForTimeout(100);
-
+ 
 page.locator("#ctrl109490").click();
 page.waitForTimeout(3000);
 
@@ -2123,7 +2044,7 @@ page.waitForTimeout(100);
 page.locator("#ctrl104363").fill("ambala");
 page.waitForTimeout(100);
 
-page.locator("#ctrl104355").fill("7777766666");
+page.locator("#ctrl104355").fill(mobileNumber);
 page.waitForTimeout(100);
 
 // Scroll to Remark
